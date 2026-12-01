@@ -13,7 +13,7 @@
     <script>
       window.goatcounter = { path: function () {
         var m = new URLSearchParams(location.search).get('market');
-        return location.pathname + '?market=' + (m === 'Broward' ? 'Broward' : m === 'All' ? 'All' : 'Dade') + (new URLSearchParams(location.search).get('view') === 'xm' ? '&view=xm' : '');
+        return location.pathname + '?market=' + (m === 'Broward' ? 'Broward' : m === 'All' ? 'All' : 'Dade');
       } };
     </script>
     <script data-goatcounter="https://dillon-scorecard.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -1493,8 +1493,8 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
          supervisor pop-up is cut down to the name, rank, the three metrics and the team list. */
       @media (max-width: 44rem), (pointer: coarse) and (max-width: 64rem) {
         body:not(#_sc) #mx-tech-table .rk, body:not(#_sc) #mx-tech-table .mx-sco, body:not(#_sc) #mx-tech-table .mx-st, body:not(#_sc) #mx-tech-table .hide-sm { display: none !important; }
-        /* Phone header (Dillon, Nov 19): no subtitle, no Metrics / Xfinity Ambassador tabs, search on its own full-width row under the controls */
-        #mm-sub, #mm-views { display: none !important; }
+        /* Phone header (Dillon, Nov 19): no subtitle, search on its own full-width row under the controls */
+        #mm-sub { display: none !important; }
         #metrics-section > .mx-head .mx-note, #mx-stamp { display: none !important; }
         #mx-title { display: inline; } .mx-updated { display: inline; margin-left: 10px; font-size: 12px; color: var(--color-fg-muted); white-space: nowrap; }
         .mm-head .mm-search { order: 5; flex: 1 1 100%; max-width: none; width: 100%; margin: 0 auto; }
@@ -2015,56 +2015,6 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       body:not(#_sc) .mm-markets a { font-size: 12px; color: var(--color-fg-muted); text-decoration: none; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
       body:not(#_sc) .mm-markets a[aria-current="page"] { background: var(--color-fg); color: var(--color-bg); }
       body:not(#_sc) #metrics-section { margin-top: 0; }
-      /* ===== Xfinity Ambassador tab (Dillon, Nov 12) ===== */
-      .mm-views { max-width: 80rem; width: calc(100% - 32px); margin: 16px auto 0; display: flex; gap: 4px; border-bottom: 1px solid var(--color-border-line); }
-      body:not(#_sc) .mm-views a { font-size: 14px; color: var(--color-fg-muted); text-decoration: none; padding: 8px 12px; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
-      body:not(#_sc) .mm-views a[aria-current="page"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: 600; }
-      html.view-xm #metrics-section { display: none !important; }
-      body:not(#_sc) #xm-section { --mx-ok: color-mix(in srgb, var(--color-ok) 80%, var(--color-fg)); --xm-some: color-mix(in srgb, var(--color-bad) 55%, var(--color-warn)); max-width: 80rem; width: calc(100% - 32px); margin: 24px auto 24px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
-      #xm-section[hidden] { display: none !important; }
-      .xm-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; }
-      @media (max-width: 56rem) { .xm-hero { grid-template-columns: minmax(0, 1fr); } }
-      .xm-rate .k { font-size: 13px; color: var(--color-fg-muted); margin: 0; }
-      .xm-rate .v { font-family: var(--font-anthropic-serif); font-size: 52px; line-height: 1; margin: 2px 0 0; color: var(--xm-c, var(--color-fg)); font-variant-numeric: tabular-nums; }
-      .xm-rate .v small { font-family: var(--font-sans, inherit); font-size: 14px; color: var(--color-fg-muted); margin-left: 8px; }
-      .xm-track { position: relative; height: 14px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg) 10%, transparent); margin: 22px 0 6px; }
-      .xm-track > i { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 999px; background: var(--xm-c, var(--color-fg)); transform-origin: left; animation: xm-grow 1.2s cubic-bezier(.2,.7,.2,1) 1 both; }
-      .xm-mark { position: absolute; top: -18px; bottom: -4px; left: var(--x); width: 2px; background: var(--color-fg); }
-      .xm-mark span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: 11px; white-space: nowrap; color: var(--color-fg-muted); }
-      .xm-mark.end span { transform: translateX(-100%); }
-      .xm-scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--color-fg-muted); }
-      @keyframes xm-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-      @media (prefers-reduced-motion: reduce) { .xm-track > i, .xm-bar > i, .xm-tiers > i { animation: none !important; } }
-      .xm-funnel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; align-items: stretch; }
-      @media (max-width: 40rem) { .xm-funnel { grid-template-columns: minmax(0, 1fr); } }
-      .xm-step { position: relative; padding: 4px 14px 4px 0; display: grid; gap: 2px; align-content: start; }
-      .xm-step + .xm-step { padding-left: 14px; border-left: 1px solid var(--color-border-line); }
-      @media (max-width: 40rem) { .xm-step + .xm-step { border-left: 0; padding-left: 0; padding-top: 10px; border-top: 1px solid var(--color-border-line); } }
-      .xm-step .n { font-family: var(--font-anthropic-serif); font-size: 28px; line-height: 1.1; color: var(--color-fg); font-variant-numeric: tabular-nums; }
-      .xm-step .k { font-size: 13px; font-weight: 600; color: var(--color-fg); }
-      .xm-step .d { font-size: 12px; color: var(--color-fg-muted); }
-      .xm-step .r { font-size: 12px; font-weight: 600; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
-      .xm-tiers { display: flex; height: 22px; border-radius: 6px; overflow: hidden; gap: 2px; }
-      .xm-tiers > i { flex: var(--n) 1 0; min-width: 4px; background: var(--c); transform-origin: left; animation: xm-grow 1s ease-out 1 both; }
-      .xm-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--color-fg); margin: 0; padding: 0; list-style: none; }
-      .xm-legend li { display: inline-flex; align-items: center; gap: 6px; }
-      .xm-legend b { font-variant-numeric: tabular-nums; }
-      .xm-legend .sw { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
-      .xm-legend .t { color: var(--color-fg-muted); }
-      .xm-bar { display: inline-block; width: 72px; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg) 10%, transparent); vertical-align: middle; margin-right: 8px; position: relative; overflow: hidden; }
-      .xm-bar > i { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--c); border-radius: 999px; transform-origin: left; animation: xm-grow 1s ease-out 1 both; }
-      body:not(#_sc) .mx-table td.xm-r { font-weight: 600; color: var(--c); }
-      body:not(#_sc) .mx-table tr.xm-none td { color: var(--color-fg-muted); }
-      body:not(#_sc) .mx-table tr.xm-none td.xm-r { color: var(--color-bad); }
-      .xm-pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); white-space: nowrap; }
-      .xm-defs { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 13px; }
-      .xm-defs dt { font-weight: 600; color: var(--color-fg); }
-      .xm-defs dd { margin: 0; color: var(--color-fg-muted); }
-      @media (max-width: 40rem) { .xm-defs { grid-template-columns: minmax(0, 1fr); } .xm-defs dd { margin-bottom: 6px; } }
-      .xm-about summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--color-fg); }
-      .xm-about[open] summary { margin-bottom: 12px; }
-      #xm-section tr[data-xm-sup] { cursor: pointer; }
-      #xm-section tr[data-xm-sup].on td { background: color-mix(in srgb, var(--color-fg) 6%, var(--color-panel)); }
     </style>
 </head>
 <body>
@@ -2097,10 +2047,6 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
         </div>
     </header>
     <main class="mm-main" id="app-ui-wrapper">
-        <nav class="mm-views" id="mm-views" aria-label="Page">
-            <a href="?" data-view="metrics" aria-current="page">Metrics</a>
-            <a href="?view=xm" data-view="xm">Xfinity Ambassador</a>
-        </nav>
         <section id="metrics-section" class="mx" aria-labelledby="mx-title">
             <header class="mx-head">
                 <div>
@@ -2215,60 +2161,6 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
             </div>
         </section>
         <!-- ===== /Metrics ===== -->
-        <!-- ===== Xfinity Ambassador (data/ambassador.json, built by tools/build_ambassador.py from the XM_ambassador.xlsx export) ===== -->
-        <section id="xm-section" class="xm" aria-labelledby="xm-title" hidden>
-            <header class="mx-head">
-                <div>
-                    <h2 id="xm-title" class="mx-title">Xfinity Ambassador</h2>
-                    <p class="mx-note">Techs should send the customer an Xfinity Ambassador referral link on every job. This tracks how often they send it and what customers do with it.</p>
-                </div>
-                <p class="mx-stamp" id="xm-stamp"></p>
-            </header>
-            <div class="xm-hero">
-                <div class="mx-card xm-rate" id="xm-rate"></div>
-                <div class="mx-card">
-                    <h3>From job to activated device</h3>
-                    <div class="xm-funnel" id="xm-funnel"></div>
-                </div>
-            </div>
-            <div class="mx-card">
-                <div class="mx-card-head">
-                    <h3>Who's sending the link</h3>
-                    <p class="mx-note">Every tech, grouped by the share of their jobs that got a link. The goal is a link on every job.</p>
-                </div>
-                <div class="xm-tiers" id="xm-tiers" aria-hidden="true"></div>
-                <ul class="xm-legend" id="xm-legend"></ul>
-            </div>
-            <div class="mx-card">
-                <div class="mx-card-head">
-                    <h3>By supervisor</h3>
-                    <p class="mx-note">Ranked by how many of the team's jobs got a link (links sent ÷ jobs). Select a supervisor to see their techs below.</p>
-                </div>
-                <div class="mx-tablebox"><table class="mx-table" id="xm-sup-table"></table></div>
-            </div>
-            <div class="mx-card" id="xm-techs">
-                <div class="mx-card-head">
-                    <h3>Tech ranking</h3>
-                    <p class="mx-note">Techs who sent at least one link, ranked by the share of their jobs that got one (ties go to more links sent). Techs who sent none are listed after them.</p>
-                </div>
-                <div class="mx-chips" id="xm-chips" role="group" aria-label="Supervisor filter"></div>
-                <div class="mx-tablebox mx-tall"><table class="mx-table" id="xm-tech-table"></table></div>
-                <p class="mx-note" id="xm-missing"></p>
-            </div>
-            <details class="mx-card xm-about">
-                <summary>What each number means</summary>
-                <dl class="xm-defs">
-                    <dt>Jobs</dt><dd>Completed jobs in the period (installs, trouble calls and SROs).</dd>
-                    <dt>Links sent</dt><dd>Times the tech sent the customer the Ambassador referral link.</dd>
-                    <dt>Link rate</dt><dd>Links sent ÷ jobs. 100% means a link went out on every job.</dd>
-                    <dt>Page visits</dt><dd>Customers who opened the link and reached the landing page.</dd>
-                    <dt>Orders</dt><dd>Orders customers submitted through the link.</dd>
-                    <dt>Devices activated</dt><dd>Devices activated from those orders.</dd>
-                </dl>
-                <p class="mx-note" id="xm-src">Source: Xfinity Ambassador Program report for Integrated Tech Group. Visits and orders can land on a different day than the link, so they don't always line up with links sent in the same period.</p>
-            </details>
-        </section>
-        <!-- ===== /Xfinity Ambassador ===== -->
     </main>
     <!-- Scorecard Theme: toggle behavior (presentation only) -->
     <script>
@@ -3952,149 +3844,6 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
         })();
       })();
 
-      }
-    })();
-    </script>
-    <!-- Xfinity Ambassador tab: view switch + render. Data: data/ambassador.json (tools/build_ambassador.py). -->
-    <script>
-    (function () {
-      var P = new URLSearchParams(location.search), VIEW = P.get('view') === 'xm' ? 'xm' : 'metrics';
-      var mk = P.get('market');
-      if (VIEW === 'xm') document.documentElement.classList.add('view-xm');
-      var views = document.getElementById('mm-views');
-      if (views) views.querySelectorAll('a').forEach(function (a) {
-        var q = new URLSearchParams(); if (mk) q.set('market', mk); if (a.dataset.view === 'xm') q.set('view', 'xm');
-        a.href = '?' + q.toString();
-        if (a.dataset.view === VIEW) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-      });
-      // keep the tab when switching markets
-      if (VIEW === 'xm') {
-        var fix = function () { document.querySelectorAll('#mm-markets a').forEach(function (a) { if (a.href.indexOf('view=') < 0) a.href += '&view=xm'; }); };
-        if (window.__mmCtx) fix(); else document.addEventListener('mm-ready', fix);
-      }
-      if (VIEW !== 'xm') return;
-      var sec = document.getElementById('xm-section'); sec.hidden = false;
-
-      var AMB = null, CTX = null;
-      fetch('data/ambassador.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (d) { AMB = d; go(); })
-        .catch(function (e) { console.error('Ambassador data did not load', e); sec.insertAdjacentHTML('beforeend', '<p class="mx-note" style="color:var(--color-bad)">The Ambassador data didn\'t load. Refresh the page to try again.</p>'); });
-      if (window.__mmCtx) { CTX = window.__mmCtx; } else document.addEventListener('mm-ready', function () { CTX = window.__mmCtx; go(); });
-
-      var $ = function (id) { return document.getElementById(id); };
-      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-      function num(v) { return (v || 0).toLocaleString('en-US'); }
-      function pct(a, b) { return b ? Math.round(1000 * a / b) / 10 : null; }
-      function p1(v) { return v == null ? '—' : v.toFixed(1) + '%'; }
-      var TIERS = [
-        { k: 'every', name: 'Every job', test: function (r) { return r >= 90; }, c: 'var(--mx-ok)', t: '90% or more' },
-        { k: 'most', name: 'Most jobs', test: function (r) { return r >= 50; }, c: 'var(--color-warn)', t: '50–89%' },
-        { k: 'some', name: 'Some jobs', test: function (r) { return r > 0; }, c: 'var(--xm-some)', t: 'under 50%' },
-        { k: 'none', name: 'Not sending', test: function () { return true; }, c: 'var(--color-bad)', t: 'no links' }
-      ];
-      function tier(r) { for (var i = 0; i < TIERS.length; i++) if (TIERS[i].test(r || 0)) return TIERS[i]; }
-      function bar(r) { var t = tier(r); return '<span class="xm-bar" aria-hidden="true"><i style="--w:' + Math.min(100, r || 0) + '%;--c:' + t.c + '"></i></span>'; }
-      var state = { sup: 'All' };
-
-      function go() {
-        if (!AMB || !CTX) return;
-        var C = AMB.cols, ix = {}; C.forEach(function (c, i) { ix[c] = i; });
-        var techs = [], missing = [];
-        CTX.roster.forEach(function (t) {
-          var v = AMB.techs[t.id]; if (!v) { missing.push(t); return; }
-          var o = { id: t.id, name: t.name, sup: t.sup }; C.forEach(function (c, i) { o[c] = v[i]; });
-          o.rate = pct(o.sent, o.jobs) || 0; techs.push(o);
-        });
-        function sum(list) {
-          var o = { techs: list.length }; C.forEach(function (c) { o[c] = 0; });
-          list.forEach(function (t) { C.forEach(function (c) { o[c] += t[c]; }); });
-          o.rate = pct(o.sent, o.jobs) || 0;
-          o.every = list.filter(function (t) { return t.rate >= 90; }).length;
-          o.none = list.filter(function (t) { return !t.sent; }).length;
-          return o;
-        }
-        var T = sum(techs), itg = AMB.itg.totals, itgRate = pct(itg[ix.sent], itg[ix.jobs]);
-        $('xm-stamp').textContent = AMB.label + ' · report uploaded ' + AMB.uploaded + ' · ' + CTX.name;
-
-        // hero: link rate vs the goal (100%) and ITG overall
-        var tc = tier(T.rate);
-        $('xm-rate').style.setProperty('--xm-c', tc.c);
-        $('xm-rate').innerHTML = '<p class="k">Jobs that got a link</p>' +
-          '<p class="v">' + p1(T.rate) + '<small>' + num(T.sent) + ' links on ' + num(T.jobs) + ' jobs</small></p>' +
-          '<div class="xm-track"><i style="--w:' + Math.min(100, T.rate) + '%"></i>' +
-          (itgRate != null ? '<span class="xm-mark" style="--x:' + itgRate + '%"><span>All ITG ' + p1(itgRate) + '</span></span>' : '') +
-          '<span class="xm-mark end" style="--x:calc(100% - 2px)"><span>Goal: every job</span></span></div>' +
-          '<div class="xm-scale"><span>0%</span><span>100%</span></div>' +
-          '<p class="mx-note">' + T.every + ' of ' + T.techs + ' techs sent a link on 90% or more of their jobs; ' + T.none + ' sent none.</p>';
-
-        // funnel
-        var steps = [
-          { k: 'Jobs', n: T.jobs, d: num(T.installs) + ' installs · ' + num(T.tcs) + ' TCs · ' + num(T.sros) + ' SROs' },
-          { k: 'Links sent', n: T.sent, r: p1(T.rate) + ' of jobs', d: 'Referral link texted or emailed' },
-          { k: 'Page visits', n: T.visits, r: p1(pct(T.visits, T.sent)) + ' of links', d: 'Customer opened the link' },
-          { k: 'Orders', n: T.orders, r: p1(pct(T.orders, T.sent)) + ' of links', d: 'Submitted through the link' },
-          { k: 'Devices activated', n: T.devices, d: 'From those orders' }
-        ];
-        $('xm-funnel').innerHTML = steps.map(function (s) {
-          return '<div class="xm-step"><span class="k">' + s.k + '</span><span class="n">' + num(s.n) + '</span>' + (s.r ? '<span class="r">' + s.r + '</span>' : '') + '<span class="d">' + s.d + '</span></div>';
-        }).join('');
-
-        // tiers
-        var counts = TIERS.map(function (t) { return techs.filter(function (x) { return tier(x.rate) === t; }).length; });
-        $('xm-tiers').innerHTML = TIERS.map(function (t, i) { return counts[i] ? '<i style="--n:' + counts[i] + ';--c:' + t.c + '" title="' + t.name + ': ' + counts[i] + '"></i>' : ''; }).join('');
-        $('xm-legend').innerHTML = TIERS.map(function (t, i) { return '<li><span class="sw" style="--c:' + t.c + '"></span>' + t.name + ' <b>' + counts[i] + '</b> <span class="t">(' + t.t + ')</span></li>'; }).join('');
-
-        // supervisors
-        var AV = window.__mmAV || function () { return ''; };
-        var bySup = {}; techs.forEach(function (t) { (bySup[t.sup] = bySup[t.sup] || []).push(t); });
-        var sups = Object.keys(bySup).map(function (s) { var o = sum(bySup[s]); o.sup = s; return o; })
-          .sort(function (a, b) { return b.rate - a.rate || b.sent - a.sent || (a.sup < b.sup ? -1 : 1); });
-        function supTable() {
-          var h = '<thead><tr><th class="rk"><span>Rank</span></th><th class="l"><span>Supervisor</span></th><th class="lg-only"><span>Techs</span></th><th class="lg-only"><span>Jobs</span></th><th><span>Links sent</span></th><th><span>Link rate</span></th><th class="lg-only"><span>Every job</span></th><th class="lg-only"><span>Not sending</span></th><th class="lg-only"><span>Visits</span></th><th><span>Orders</span></th><th class="lg-only"><span>Devices</span></th></tr></thead><tbody>';
-          sups.forEach(function (s, i) {
-            var t = tier(s.rate);
-            h += '<tr data-xm-sup="' + esc(s.sup) + '"' + (state.sup === s.sup ? ' class="on"' : '') + ' title="Show this team\'s techs"><td class="rk">' + (i + 1) + '</td><td class="l tech"><span class="sc-who">' + AV(s.sup, 30) + esc(s.sup) + '</span></td><td class="lg-only">' + s.techs + '</td><td class="lg-only">' + num(s.jobs) + '</td><td>' + num(s.sent) + '</td><td class="xm-r" style="--c:' + t.c + '">' + bar(s.rate) + p1(s.rate) + '</td><td class="lg-only">' + s.every + '</td><td class="lg-only">' + s.none + '</td><td class="lg-only">' + num(s.visits) + '</td><td>' + num(s.orders) + '</td><td class="lg-only">' + num(s.devices) + '</td></tr>';
-          });
-          h += '<tr class="team"><td class="rk"></td><td class="l">' + esc(CTX.name === 'Both markets' ? 'All techs (both markets)' : CTX.name + ' techs (all)') + '</td><td class="lg-only">' + T.techs + '</td><td class="lg-only">' + num(T.jobs) + '</td><td>' + num(T.sent) + '</td><td class="xm-r" style="--c:' + tc.c + '">' + bar(T.rate) + p1(T.rate) + '</td><td class="lg-only">' + T.every + '</td><td class="lg-only">' + T.none + '</td><td class="lg-only">' + num(T.visits) + '</td><td>' + num(T.orders) + '</td><td class="lg-only">' + num(T.devices) + '</td></tr>';
-          if (itgRate != null) h += '<tr class="away"><td class="rk"></td><td class="l">All ITG (' + AMB.itg.techs + ' techs)</td><td class="lg-only">' + AMB.itg.techs + '</td><td class="lg-only">' + num(itg[ix.jobs]) + '</td><td>' + num(itg[ix.sent]) + '</td><td>' + p1(itgRate) + '</td><td class="lg-only"></td><td class="lg-only"></td><td class="lg-only">' + num(itg[ix.visits]) + '</td><td>' + num(itg[ix.orders]) + '</td><td class="lg-only">' + num(itg[ix.devices]) + '</td></tr>';
-          $('xm-sup-table').innerHTML = h + '</tbody>';
-        }
-
-        function techTable() {
-          var list = techs.filter(function (t) { return state.sup === 'All' || t.sup === state.sup; });
-          var sending = list.filter(function (t) { return t.sent > 0; }).sort(function (a, b) { return b.rate - a.rate || b.sent - a.sent || (a.id < b.id ? -1 : 1); });
-          var none = list.filter(function (t) { return !t.sent; }).sort(function (a, b) { return b.jobs - a.jobs || (a.id < b.id ? -1 : 1); });
-          var h = '<thead><tr><th class="rk"><span>Rank</span></th><th class="l"><span>Tech</span></th><th class="l lg-only"><span>Supervisor</span></th><th class="lg-only"><span>Jobs</span></th><th><span>Links</span></th><th><span>Link rate</span></th><th class="l lg-only"><span>Status</span></th><th class="lg-only"><span>Visits</span></th><th class="lg-only"><span>Orders</span></th><th class="lg-only"><span>Devices</span></th></tr></thead><tbody>';
-          function row(t, rk) {
-            var tt = tier(t.rate);
-            return '<tr' + (t.sent ? '' : ' class="xm-none"') + '><td class="rk">' + rk + '</td><td class="l tech" data-sc-tech="' + esc(t.id) + '" title="Open tech scorecard"><span class="id">' + esc(t.id) + '</span> ' + esc(t.name) + '</td><td class="l lg-only">' + esc(t.sup) + '</td><td class="lg-only">' + num(t.jobs) + '</td><td>' + num(t.sent) + '</td><td class="xm-r" style="--c:' + tt.c + '">' + bar(t.rate) + p1(t.rate) + '</td><td class="l lg-only"><span class="xm-pill" style="--c:' + tt.c + '">' + tt.name + '</span></td><td class="lg-only">' + num(t.visits) + '</td><td class="lg-only">' + num(t.orders) + '</td><td class="lg-only">' + num(t.devices) + '</td></tr>';
-          }
-          sending.forEach(function (t, i) { h += row(t, i + 1); });
-          none.forEach(function (t) { h += row(t, '–'); });
-          $('xm-tech-table').innerHTML = h + '</tbody>';
-          var supsAll = ['All'].concat(sups.map(function (s) { return s.sup; }));
-          $('xm-chips').innerHTML = supsAll.map(function (s) {
-            var n = s === 'All' ? techs.length : bySup[s].length;
-            return '<button type="button" class="mx-chip" data-xm-chip="' + esc(s) + '" aria-pressed="' + (state.sup === s) + '">' + (s === 'All' ? 'All supervisors' : esc(s)) + ' <b>' + n + '</b></button>';
-          }).join('');
-        }
-        function paint() { supTable(); techTable(); }
-        paint();
-        var miss = missing.filter(function (t) { return true; });
-        $('xm-missing').textContent = miss.length ? 'Not in this report: ' + miss.map(function (t) { return t.id + ' ' + t.name; }).join(', ') + '.' : '';
-
-        if (!sec.__xmBound) {
-          sec.__xmBound = true;
-          sec.addEventListener('click', function (e) {
-            var c = e.target.closest('[data-xm-chip]');
-            var r = !c && !e.target.closest('[data-sc-tech]') && e.target.closest('tr[data-xm-sup]');
-            if (!c && !r) return;
-            var s = c ? c.dataset.xmChip : r.dataset.xmSup;
-            state.sup = r && state.sup === s ? 'All' : s;
-            paint();
-            if (r) { var box = $('xm-techs'); if (box && box.getBoundingClientRect().top > innerHeight * 0.6) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-          });
-        }
       }
     })();
     </script>
