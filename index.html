@@ -3485,6 +3485,7 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       (function () {
         var el = $('mx-lastmo'), L = SNAP.months[SNAP.months.length - 1]; if (!el || !L || !L.end) return;
         var p = L.end.split('/'), end = new Date(+p[2], +p[0] - 1, +p[1]), t = new Date(); t.setHours(0, 0, 0, 0);
+        var dom = t.getDate(); if (dom < 22 || dom > 25) return;   // only in the first days of a new fiscal month, the 22nd–25th (Dillon, Dec 1)
         if (end >= t) return;
         var MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], d = function (s) { var q = s.split('/'); return MO[+q[0] - 1] + ' ' + (+q[1]); };
         el.textContent = 'Showing last month\'s final results (' + L.label + ', ' + d(L.start) + ' – ' + d(L.end) + '). This month starts with the next BP-Ontrac pull.';
