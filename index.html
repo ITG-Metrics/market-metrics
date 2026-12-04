@@ -1397,9 +1397,12 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       #mx-span { position: relative; }
       #mx-ticks { height: auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 4px; }
       #mx-ticks button, #mx-ticks button:first-child, #mx-ticks button:last-child { position: static; transform: none; display: grid; gap: 6px; justify-items: center; padding: 2px 0 4px; min-height: 44px; }
-      #mx-ticks .mx-blk { display: block; width: 100%; height: 26px; border-radius: 3px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-fg) 22%, transparent) 0 2px, transparent 2px 5px); }
-      #mx-ticks button:hover .mx-blk { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-fg) 45%, transparent) 0 2px, transparent 2px 5px); }
-      #mx-ticks button.on .mx-blk { background: repeating-linear-gradient(90deg, var(--mx-accent) 0 2px, transparent 2px 5px); filter: drop-shadow(0 0 5px var(--mx-accent)); }
+      /* Dec 4 (Dillon): each month is a bar split into thirds (Tool usage, tNPS, FTR) colored by how the market finished vs goal,
+         the same as the team site's fiscal-month picker: green met, red missed, yellow when tNPS or FTR is within 0.5 pt below goal. */
+      #mx-ticks .mx-blk { display: flex; width: 100%; height: 26px; border-radius: 3px; overflow: hidden; gap: 1px; opacity: .5; transition: opacity .15s ease, filter .15s ease; }
+      #mx-ticks .mx-blk i { flex: 1 1 0; min-width: 0; background: var(--c, var(--color-fg-muted)); }
+      #mx-ticks button:hover .mx-blk { opacity: .8; }
+      #mx-ticks button.on .mx-blk { opacity: 1; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--mx-accent) 50%, transparent)); box-shadow: 0 0 0 2px var(--mx-accent); }
       #mx-ticks button:focus-visible { outline: 2px solid var(--mx-accent); outline-offset: 2px; border-radius: 6px; }
       #mx-fill { display: none; } /* Nov 19 (Dillon): the month slider picks one month, so no filled bar that reads as 'everything up to here' */
       body:not(#_sc) #mx-slider { position: absolute; inset: 0; width: 100%; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; -webkit-appearance: none; appearance: none; cursor: pointer; outline: none; }
@@ -2527,8 +2530,11 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       slider.max = SNAP.months.length - 1; slider.value = state.i;
       ticks.innerHTML = SNAP.months.map(function (m, k) {
         var left = SNAP.months.length > 1 ? (100 * k / (SNAP.months.length - 1)) : 0;
-        // Six tick blocks (Dillon, Nov 19): one block per fiscal month, only the selected one lit
-        return '<button type="button" data-i="' + k + '" aria-label="' + esc(m.label) + '"><i class="mx-blk" aria-hidden="true"></i><span>' + esc(m.label).replace(/ FM$/, '<span class="mx-fm"> FM</span>') + '</span></button>';
+        // One bar per fiscal month (Dillon, Nov 19), split into Tool usage / tNPS / FTR thirds colored vs goal (Dec 4, as on the team site)
+        var mt = compile([teamRow(m)]), segC = { good: 'var(--color-ok)', warn: 'var(--color-warn)', miss: 'var(--color-bad)' };
+        var segs = [['tu', 'Tool usage'], ['tnps', 'tNPS'], ['ftr', 'FTR']].map(function (x) { var v = mt[x[0]]; return '<i style="--c:' + (segC[cls(x[0], v)] || 'var(--color-fg-muted)') + '" title="' + x[1] + ' ' + pct(v) + '"></i>'; }).join('');
+        var tip = m.label + ' — Tool usage ' + pct(mt.tu) + ', tNPS ' + pct(mt.tnps) + ', FTR ' + pct(mt.ftr);
+        return '<button type="button" data-i="' + k + '" aria-label="' + esc(tip) + '" title="' + esc(tip) + '"><span class="mx-blk" aria-hidden="true">' + segs + '</span><span>' + esc(m.label).replace(/ FM$/, '<span class="mx-fm"> FM</span>') + '</span></button>';
       }).join('');
       ticks.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; state.i = +b.dataset.i; slider.value = state.i; render(); });
       slider.addEventListener('input', function () { state.i = +slider.value; render(); });
