@@ -1401,6 +1401,8 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
          the same as the team site's fiscal-month picker: green met, red missed, yellow when tNPS or FTR is within 0.5 pt below goal. */
       #mx-ticks .mx-blk { display: flex; width: 100%; height: 26px; border-radius: 3px; overflow: hidden; gap: 1px; opacity: .5; transition: opacity .15s ease, filter .15s ease; }
       #mx-ticks .mx-blk i { flex: 1 1 0; min-width: 0; background: var(--c, var(--color-fg-muted)); }
+      /* Dark divider between thirds so two same-colored metrics (e.g. tNPS and FTR both red) still read as separate segments (Dillon, Dec 10). */
+      #mx-ticks .mx-blk i + i { box-shadow: inset 2px 0 0 color-mix(in srgb, var(--color-bg, #000) 80%, transparent); }
       #mx-ticks button:hover .mx-blk { opacity: .8; }
       #mx-ticks button.on .mx-blk { opacity: 1; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--mx-accent) 50%, transparent)); box-shadow: 0 0 0 2px var(--mx-accent); }
       #mx-ticks button:focus-visible { outline: 2px solid var(--mx-accent); outline-offset: 2px; border-radius: 6px; }
