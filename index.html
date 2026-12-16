@@ -1440,6 +1440,22 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       /* KPI tiles (scorecard .sc-tile) */
       .mx-tiles { display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
       @media (max-width: 60rem) { .mx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      /* ITG website report view (Dec 15) */
+      .mx-srcsw { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; }
+      .mx-itg { display: grid; gap: 16px; }
+      .mx-itg[hidden], .mx-srcsw[hidden] { display: none; }
+      .mx-itg-pick { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+      html.mx-src-itg #metrics-section > :is(#mx-hero, #mx-podium, #mx-span, #mx-tiles, .mx-card, #mx-lastmo) { display: none !important; }
+      html.mx-src-itg #mx-itg { display: grid !important; }
+      #mx-itg .mx-table th > span { display: block; padding: 6px 8px; }
+      #mx-itg .mx-table th[data-k] { cursor: pointer; user-select: none; }
+      #mx-itg .mx-table th[aria-sort="ascending"] span::after { content: " ↑"; }
+      #mx-itg .mx-table th[aria-sort="descending"] span::after { content: " ↓"; }
+      body:not(#_sc) #mx-itg .mx-table td.bad { color: var(--color-bad); font-weight: 600; }
+      #mx-itg tr.sel td { background: color-mix(in srgb, var(--sc-c1, #4a86e8) 10%, var(--color-panel)); }
+      #mx-itg tr.tot td { font-weight: 600; }
+      #mx-itg .med { font-size: 16px; }
+      #mx-itg td .sub { display: block; font-size: 11px; color: var(--color-fg-muted); }
       .mx-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 10px 12px; display: grid; gap: 4px; min-width: 0; }
       .mx-tile .k { font-size: 12px; color: var(--color-fg-muted); }
       .mx-tile .v { font-family: var(--font-anthropic-serif); font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--color-fg); }
@@ -2066,6 +2082,38 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
             </header>
             <p class="mx-lastmo" id="mx-lastmo" role="note" hidden></p>
 
+            <!-- Source switch (Dec 15): the Shift Calendar site's own report, shown as-is, or our BP-Ontrac months. -->
+            <div class="mx-srcsw" id="mx-srcsw" role="group" aria-label="Numbers from" hidden>
+              <span class="mx-k">Numbers from</span>
+              <button type="button" class="mx-chip" data-src="itg" aria-pressed="false">ITG website</button>
+              <button type="button" class="mx-chip" data-src="bp" aria-pressed="false">BP-Ontrac</button>
+            </div>
+            <div id="mx-itg" class="mx-itg" hidden>
+              <div class="mx-card">
+                <div class="mx-card-head mx-row">
+                  <div>
+                    <h3>Performance &amp; Metrics</h3>
+                    <p class="mx-note" id="mx-itg-meta"></p>
+                    <p class="mx-note">The report from the ITG Shift Calendar site, exactly as it shows it: their techs, their supervisors and their math (supervisor FTR there is fails out of all jobs).</p>
+                  </div>
+                  <label class="mx-itg-pick"><span class="mx-k">Report</span> <select id="mx-itg-date" class="mx-select" aria-label="Report date"></select></label>
+                </div>
+                <div class="mx-tiles" id="mx-itg-tiles"></div>
+              </div>
+              <div class="mx-card">
+                <div class="mx-card-head"><h3>Supervisor leaderboard</h3><p class="mx-note">Same order as their site: 40% FTR, 35% tool usage, 25% tNPS. Select a supervisor to show only their techs.</p></div>
+                <div class="mx-tablebox"><table class="mx-table" id="mx-itg-sups"></table></div>
+              </div>
+              <div class="mx-card">
+                <div class="mx-card-head mx-row">
+                  <div><h3>Technician performance</h3><p class="mx-note" id="mx-itg-count"></p></div>
+                  <input type="search" id="mx-itg-search" class="mx-search" placeholder="Find a tech" aria-label="Find a tech">
+                </div>
+                <div class="mx-chips" id="mx-itg-chips" role="group" aria-label="Supervisor filter"></div>
+                <div class="mx-tablebox mx-tall"><table class="mx-table" id="mx-itg-techs"></table></div>
+              </div>
+            </div>
+
             <!-- The three company targets, front and centre (Nov 11), with the scorecard's dark glass orbs. -->
             <div class="mx-hero" id="mx-hero" aria-label="Tool usage, tNPS and FTR"></div>
 
@@ -2472,7 +2520,8 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
           REAL.forEach(function (k) { var m = D.markets[k].months[i]; if (!m) return; teams.push(m.team); Object.keys(m.techs).forEach(function (id) { techs[id] = m.techs[id]; }); });
           return { label: m0.label, start: m0.start, end: m0.end, team: teamSum(teams.filter(Boolean)), techs: techs };
         });
-        var roster = []; REAL.forEach(function (k) { roster = roster.concat(D.markets[k].roster || []); });
+        // a tech on both rosters (their two sites list a few techs in both, Dec 15) counts once
+        var roster = [], seenId = {}; REAL.forEach(function (k) { (D.markets[k].roster || []).forEach(function (t) { if (!seenId[t.id]) { seenId[t.id] = 1; roster.push(t); } }); });
         roster.sort(function (a, b) { return a.sup < b.sup ? -1 : a.sup > b.sup ? 1 : a.name < b.name ? -1 : 1; });
         return { team: REAL.map(function (k) { return D.markets[k].team; }).join(' + '), roster: roster, months: months };
       }
@@ -3883,5 +3932,108 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
   sync();
 })();
 </script>
+
+    <!-- ITG website report view (Dec 15): data/itg/<Market>.json, written by the inbox from the rankings mirror script. -->
+    <script>
+    (function () {
+      var ctx = null, DATA = null, view = { date: null, sup: null, q: '', sort: 'jobs', dir: -1 };
+      var TARGET = { tu: 99.5, tnps: 95, ftr: 93 };
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var pct = function (v) { return v == null ? '–' : (+v).toFixed(1) + '%'; };
+      var int = function (v) { return v == null ? '–' : Math.round(v).toLocaleString('en-US'); };
+      var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var nice = function (iso) { return MON[+iso.slice(5, 7) - 1] + ' ' + (+iso.slice(8, 10)) + ', ' + iso.slice(0, 4); };
+      var tc = function (s) { return String(s || '').toLowerCase().replace(/(^|[\s'-])\S/g, function (m) { return m.toUpperCase(); }); };
+      var bad = function (k, v, n) { return v != null && (k !== 'tnps' || (n || 0) >= 5) && v < TARGET[k] ? ' class="bad"' : ''; };
+      var av = function (n) { try { return window.__mmAV ? window.__mmAV(n, 26) : ''; } catch (e) { return ''; } };
+      var r1 = function (v) { return v == null || isNaN(v) ? 0 : Math.round(v * 10) / 10; };
+      var score = function (x) { return r1(x.ftr) * 0.4 + r1(x.tu) * 0.35 + Math.max(0, r1(x.tnps)) * 0.25; };
+      var supName, techName;
+
+      function rows(rep) {
+        var tc0 = DATA.tech_cols, sc0 = DATA.sup_cols;
+        var T = rep.techs.map(function (a) { var o = {}; tc0.forEach(function (c, i) { o[c] = a[i]; }); o.sup = supName(o.sup); o.name = techName(o.id, o.name); return o; });
+        var S = rep.sups.map(function (a) { var o = {}; sc0.forEach(function (c, i) { o[c] = a[i]; }); o.sup = supName(o.sup); return o; });
+        S.sort(function (a, b) { return score(b) - score(a) || r1(b.ftr) - r1(a.ftr) || r1(b.tu) - r1(a.tu); });
+        return { T: T, S: S };
+      }
+      function th(k, label, cls) {
+        var s = view.sort === k ? ' aria-sort="' + (view.dir > 0 ? 'ascending' : 'descending') + '"' : '';
+        return '<th' + (cls ? ' class="' + cls + '"' : '') + ' data-k="' + k + '"' + s + '><span role="button" tabindex="0">' + label + '</span></th>';
+      }
+      function draw() {
+        var rep = DATA.reports[view.date]; if (!rep) return;
+        var R = rows(rep), a = rep.area || {};
+        $('mx-itg-meta').textContent = 'Report: ' + nice(rep.date) + ' (' + R.T.length + ' technicians)' + (rep.file ? ' · ' + rep.file : '') + (rep.by ? ', uploaded by ' + rep.by : '');
+        var tile = function (k, v, sub, cls) { return '<div class="mx-tile"><span class="k">' + k + '</span><span class="v' + (cls || '') + '">' + v + '</span><span class="tag">' + sub + '</span></div>'; };
+        $('mx-itg-tiles').innerHTML = tile('Total jobs', int(a.jobs), 'Completed jobs') +
+          tile('Tool usage', pct(a.tu), 'Target ' + TARGET.tu + '%', a.tu < TARGET.tu ? ' bad' : ' good') +
+          tile('tNPS', pct(a.tnps), int(a.surveys) + ' surveys (' + int(a.prom) + ' prom / ' + int(a.det) + ' det)', a.tnps < TARGET.tnps ? ' bad' : ' good') +
+          tile('FTR', pct(a.ftr), int(a.fails) + ' fails out of ' + int(a.jobs) + ' jobs', a.ftr < TARGET.ftr ? ' bad' : ' good');
+        var med = ['🥇', '🥈', '🥉'];
+        $('mx-itg-sups').innerHTML = '<thead><tr><th class="l"><span>Pos</span></th><th class="l"><span>Supervisor</span></th><th><span>Techs</span></th><th><span>Total jobs</span></th><th><span>Tool usage</span></th><th><span>tNPS</span></th><th><span>FTR</span></th></tr></thead><tbody>' +
+          R.S.map(function (x, i) {
+            return '<tr data-sup="' + esc(x.sup) + '"' + (view.sup === x.sup ? ' class="sel"' : '') + '><td class="l">' + (i < 3 ? '<span class="med">' + med[i] + '</span>' : '#' + (i + 1)) + '</td>' +
+              '<td class="l"><span class="sc-who" data-sc-sup="' + esc(x.sup) + '" title="Open supervisor scorecard">' + av(x.sup) + esc(x.sup) + '</span></td><td>' + int(x.techs) + '</td><td>' + int(x.jobs) + '</td>' +
+              '<td' + bad('tu', x.tu) + '>' + pct(x.tu) + '</td><td' + bad('tnps', x.tnps, x.surveys) + '>' + pct(x.tnps) + '<span class="sub">' + int(x.surveys) + ' surveys</span></td><td' + bad('ftr', x.ftr) + '>' + pct(x.ftr) + '<span class="sub">' + int(x.fails) + ' fails</span></td></tr>';
+          }).join('') + '</tbody>';
+        var cnt = {}; R.T.forEach(function (t) { cnt[t.sup] = (cnt[t.sup] || 0) + 1; });
+        $('mx-itg-chips').innerHTML = '<button type="button" class="mx-chip" data-sup="" aria-pressed="' + !view.sup + '">All supervisors <b>' + R.T.length + '</b></button>' +
+          R.S.map(function (x) { return '<button type="button" class="mx-chip" data-sup="' + esc(x.sup) + '" aria-pressed="' + (view.sup === x.sup) + '">' + esc(x.sup) + ' <b>' + (cnt[x.sup] || 0) + '</b></button>'; }).join('');
+        var q = view.q.toLowerCase();
+        var T = R.T.filter(function (t) { return (!view.sup || t.sup === view.sup) && (!q || (t.id + ' ' + t.name + ' ' + t.sup).toLowerCase().indexOf(q) >= 0); });
+        var k = view.sort, d = view.dir;
+        T.sort(function (x, y) { var a = x[k], b = y[k]; if (typeof a === 'string' || typeof b === 'string') return d * String(a).localeCompare(String(b)); return d * ((a == null ? -1e9 : a) - (b == null ? -1e9 : b)) || y.jobs - x.jobs; });
+        var sum = function (f) { return T.reduce(function (s, t) { return s + (t[f] || 0); }, 0); };
+        var J = sum('jobs'), P = sum('prom'), D = sum('det'), N = sum('surveys'), F = sum('fails');
+        var TU = J ? T.reduce(function (s, t) { return s + (t.tu || 0) * (t.jobs || 0); }, 0) / J : null;
+        $('mx-itg-count').textContent = T.length + ' technician' + (T.length === 1 ? '' : 's') + (view.sup ? ' · ' + view.sup : '') + '. Red is below target (tNPS only with 5+ surveys).';
+        $('mx-itg-techs').innerHTML = '<thead><tr><th class="l"><span>#</span></th>' + th('id', 'Tech #', 'l') + th('name', 'Technician', 'l') + th('sup', 'Supervisor', 'l') + th('jobs', 'Total jobs') + th('tu', 'Tool usage') +
+          th('prom', 'Promoters') + th('det', 'Detractors') + th('surveys', 'Surveys') + th('tnps', 'tNPS') + th('fails', 'FTR fails') + th('ftr', 'FTR') + '</tr></thead><tbody>' +
+          T.map(function (t, i) {
+            return '<tr><td class="l">' + (i + 1) + '</td><td class="l" data-sc-tech="' + esc(t.id) + '" title="Open tech scorecard">' + esc(t.id) + '</td><td class="l" data-sc-tech="' + esc(t.id) + '">' + esc(t.name) + '</td>' +
+              '<td class="l" data-sc-sup="' + esc(t.sup) + '">' + esc(t.sup) + '</td><td>' + int(t.jobs) + '</td><td' + bad('tu', t.tu) + '>' + pct(t.tu) + '</td><td>' + int(t.prom) + '</td><td>' + int(t.det) + '</td><td>' + int(t.surveys) + '</td>' +
+              '<td' + bad('tnps', t.tnps, t.surveys) + '>' + pct(t.tnps) + '</td><td>' + int(t.fails) + '</td><td' + bad('ftr', t.ftr) + '>' + pct(t.ftr) + '</td></tr>';
+          }).join('') +
+          '<tr class="tot"><td class="l"></td><td class="l" colspan="3">Total (' + T.length + ' techs)</td><td>' + int(J) + '</td><td>' + pct(TU) + '</td><td>' + int(P) + '</td><td>' + int(D) + '</td><td>' + int(N) + '</td>' +
+          '<td>' + pct(N ? 100 * (P - D) / N : null) + '</td><td>' + int(F) + '</td><td>' + pct(J ? 100 * (1 - F / J) : null) + '</td></tr></tbody>';
+      }
+      function setSrc(src) {
+        try { localStorage.setItem('mx-src', src); } catch (e) {}
+        document.documentElement.classList.toggle('mx-src-itg', src === 'itg');
+        $('mx-itg').hidden = src !== 'itg';
+        document.querySelectorAll('#mx-srcsw [data-src]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.src === src)); });
+        var sub = $('mm-sub'); if (sub && ctx) sub.textContent = ctx.name + ' · ' + (src === 'itg' ? 'ITG website report' : 'BP-Ontrac Team Metrics');
+      }
+      function boot() {
+        ctx = window.__mmCtx; if (!ctx || (ctx.market !== 'Dade' && ctx.market !== 'Broward')) return;
+        var bySupLow = {}, byId = {};
+        (ctx.roster || []).forEach(function (t) { bySupLow[t.sup.toLowerCase()] = t.sup; byId[t.id] = t.name; });
+        supName = function (s) { return bySupLow[String(s || '').toLowerCase()] || tc(s); };
+        techName = function (id, n) { return byId[id] || tc(n); };
+        fetch('/team-metrics/data/itg/' + ctx.market + '.json', { cache: 'no-cache' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (D) {
+            if (!D || !D.reports || !D.latest) return;
+            DATA = D; view.date = D.latest;
+            $('mx-itg-date').innerHTML = Object.keys(D.reports).sort().reverse().map(function (d) { return '<option value="' + d + '">' + nice(d) + '</option>'; }).join('');
+            $('mx-srcsw').hidden = false;
+            var saved = null; try { saved = localStorage.getItem('mx-src'); } catch (e) {}
+            draw(); setSrc(saved === 'bp' ? 'bp' : 'itg');
+          })
+          .catch(function (e) { console.warn('ITG report not loaded', e); });
+        $('mx-srcsw').addEventListener('click', function (e) { var b = e.target.closest('[data-src]'); if (b) setSrc(b.dataset.src); });
+        $('mx-itg-date').addEventListener('change', function () { view.date = this.value; draw(); });
+        $('mx-itg-search').addEventListener('input', function () { view.q = this.value.trim(); draw(); });
+        $('mx-itg-chips').addEventListener('click', function (e) { var b = e.target.closest('[data-sup]'); if (b) { view.sup = b.dataset.sup || null; draw(); } });
+        $('mx-itg-sups').addEventListener('click', function (e) { if (e.target.closest('[data-sc-sup]')) return; var r = e.target.closest('tr[data-sup]'); if (r) { view.sup = view.sup === r.dataset.sup ? null : r.dataset.sup; draw(); } });
+        var sortBy = function (h) { var k = h.dataset.k; if (view.sort === k) view.dir = -view.dir; else { view.sort = k; view.dir = ['id', 'name', 'sup'].indexOf(k) >= 0 ? 1 : -1; } draw(); };
+        $('mx-itg-techs').addEventListener('click', function (e) { var h = e.target.closest('th[data-k]'); if (h) sortBy(h); });
+        $('mx-itg-techs').addEventListener('keydown', function (e) { var h = e.target.closest('th[data-k]'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sortBy(h); } });
+      }
+      if (window.__mmCtx) boot(); else document.addEventListener('mm-ready', boot, { once: true });
+    })();
+    </script>
 </body>
 </html>
