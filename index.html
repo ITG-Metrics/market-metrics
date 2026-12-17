@@ -1447,15 +1447,10 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       .mx-itg-pick { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
       html.mx-src-itg #metrics-section > :is(#mx-hero, #mx-podium, #mx-span, #mx-tiles, .mx-card, #mx-lastmo) { display: none !important; }
       html.mx-src-itg #mx-itg { display: grid !important; }
-      #mx-itg .mx-table th > span { display: block; padding: 6px 8px; }
-      #mx-itg .mx-table th[data-k] { cursor: pointer; user-select: none; }
-      #mx-itg .mx-table th[aria-sort="ascending"] span::after { content: " ↑"; }
-      #mx-itg .mx-table th[aria-sort="descending"] span::after { content: " ↓"; }
-      body:not(#_sc) #mx-itg .mx-table td.bad { color: var(--color-bad); font-weight: 600; }
-      #mx-itg tr.sel td { background: color-mix(in srgb, var(--sc-c1, #4a86e8) 10%, var(--color-panel)); }
-      #mx-itg tr.tot td { font-weight: 600; }
-      #mx-itg .med { font-size: 16px; }
-      #mx-itg td .sub { display: block; font-size: 11px; color: var(--color-fg-muted); }
+      .mx-itg-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+      .mx-itg-strip .mx-note { margin: 0; }
+      #mx-itg .mx-podbar { cursor: default; box-sizing: border-box; }
+      #mx-itg .mx-podbar:hover { background: inherit; }
       .mx-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 10px 12px; display: grid; gap: 4px; min-width: 0; }
       .mx-tile .k { font-size: 12px; color: var(--color-fg-muted); }
       .mx-tile .v { font-family: var(--font-anthropic-serif); font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--color-fg); }
@@ -1475,14 +1470,14 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       /* tables (scorecard .sc-table) */
       .mx-tablebox { overflow: auto; }
       /* 1st-place supervisor for the current fiscal month: soft gold glow around the whole row */
-      #mx-sup-table tr.lead { position: relative; }
-      body:not(#_sc) #mx-sup-table tr.lead td { background: color-mix(in srgb, var(--gold, #e8b931) 9%, var(--color-panel)); }
-      #mx-sup-table tr.lead::after { content: ''; position: absolute; inset: 2px 2px 3px; border-radius: 10px; pointer-events: none;
+      :is(#mx-sup-table, #mx-itg-sups) tr.lead { position: relative; }
+      body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) tr.lead td { background: color-mix(in srgb, var(--gold, #e8b931) 9%, var(--color-panel)); }
+      :is(#mx-sup-table, #mx-itg-sups) tr.lead::after { content: ''; position: absolute; inset: 2px 2px 3px; border-radius: 10px; pointer-events: none;
         border: 1px solid color-mix(in srgb, var(--gold, #e8b931) 55%, transparent);
         box-shadow: 0 0 10px color-mix(in srgb, var(--gold, #e8b931) 30%, transparent), inset 0 0 12px color-mix(in srgb, var(--gold, #e8b931) 16%, transparent);
         animation: mx-lead-glow 3.2s ease-in-out infinite; }
       @keyframes mx-lead-glow { 50% { box-shadow: 0 0 16px color-mix(in srgb, var(--gold, #e8b931) 42%, transparent), inset 0 0 16px color-mix(in srgb, var(--gold, #e8b931) 22%, transparent); } }
-      @media (prefers-reduced-motion: reduce) { #mx-sup-table tr.lead::after { animation: none; } }
+      @media (prefers-reduced-motion: reduce) { :is(#mx-sup-table, #mx-itg-sups) tr.lead::after { animation: none; } }
       .mx-tall { max-height: 36rem; }
       body:not(#_sc) .mx-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
       body:not(#_sc) .mx-table th { position: sticky; top: 0; z-index: 1; background: var(--color-panel); text-align: right; font-weight: 600; font-size: 12px; color: var(--color-fg-muted); border: 0; border-bottom: 1px solid var(--color-border-line); padding: 0; white-space: nowrap; }
@@ -1493,15 +1488,15 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       .mx-table th button:focus-visible { outline: 2px solid var(--cds-chart-axis); outline-offset: -2px; }
       .mx-table th[aria-sort="ascending"] button::after { content: " ↑"; }
       .mx-table th[aria-sort="descending"] button::after { content: " ↓"; }
-      #mx-sup-table th span[data-k] { cursor: pointer; user-select: none; }
-      #mx-sup-table th span[data-k]:hover { color: var(--color-fg, inherit); }
-      #mx-sup-table th span[data-k]:focus-visible { outline: 2px solid var(--cds-chart-axis); outline-offset: -2px; }
-      #mx-sup-table th[aria-sort="ascending"] span::after { content: " ↑"; }
-      #mx-sup-table th[aria-sort="descending"] span::after { content: " ↓"; }
-      #mx-sup-table th.rk[aria-sort] span::after { content: none; }
+      :is(#mx-sup-table, #mx-itg-sups) th span[data-k] { cursor: pointer; user-select: none; }
+      :is(#mx-sup-table, #mx-itg-sups) th span[data-k]:hover { color: var(--color-fg, inherit); }
+      :is(#mx-sup-table, #mx-itg-sups) th span[data-k]:focus-visible { outline: 2px solid var(--cds-chart-axis); outline-offset: -2px; }
+      :is(#mx-sup-table, #mx-itg-sups) th[aria-sort="ascending"] span::after { content: " ↑"; }
+      :is(#mx-sup-table, #mx-itg-sups) th[aria-sort="descending"] span::after { content: " ↓"; }
+      :is(#mx-sup-table, #mx-itg-sups) th.rk[aria-sort] span::after { content: none; }
       body:not(#_sc) .mx-table td.good { color: var(--mx-ok); font-weight: 600; }
-      body:not(#_sc) .mx-table td.warn, body:not(#_sc) #mx-sc .scm-table td.warn, body:not(#_sc) #mx-tech-table td.warn { color: var(--color-warn); font-weight: 600; }
-      body:not(#_sc) #mx-sc .scm-table td.good, body:not(#_sc) #mx-tech-table td.good { color: var(--mx-ok, var(--color-ok)); font-weight: 600; }
+      body:not(#_sc) .mx-table td.warn, body:not(#_sc) #mx-sc .scm-table td.warn, body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td.warn { color: var(--color-warn); font-weight: 600; }
+      body:not(#_sc) #mx-sc .scm-table td.good, body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td.good { color: var(--mx-ok, var(--color-ok)); font-weight: 600; }
       body:not(#_sc) .mx-table td.miss { color: var(--color-bad); font-weight: 600; }
       body:not(#_sc) .mx-table td.dim, body:not(#_sc) .mx-table tr.away td { color: var(--color-fg-muted); }
       .mx-table .tech { font-weight: 600; }
@@ -1514,7 +1509,7 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       /* Phones, upright or sideways (Dillon, Nov 19): the Techs table is only the tech and the three main metrics; the
          supervisor pop-up is cut down to the name, rank, the three metrics and the team list. */
       @media (max-width: 44rem), (pointer: coarse) and (max-width: 64rem) {
-        body:not(#_sc) #mx-tech-table .rk, body:not(#_sc) #mx-tech-table .mx-sco, body:not(#_sc) #mx-tech-table .mx-st, body:not(#_sc) #mx-tech-table .hide-sm { display: none !important; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) .rk, body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) .mx-sco, body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) .mx-st, body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) .hide-sm { display: none !important; }
         /* Phone header (Dillon, Nov 19): no subtitle, search on its own full-width row under the controls */
         #mm-sub { display: none !important; }
         #metrics-section > .mx-head .mx-note, #mx-stamp { display: none !important; }
@@ -1535,16 +1530,16 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
         .mm-head .mm-theme svg { width: 16px; height: 16px; }
         .mm-head .mm-markets { order: 4; flex: 1 1 100%; display: flex; } .mm-head .mm-markets[hidden] { display: none; }
         body:not(#_sc) .mm-head .mm-markets a { flex: 1 1 auto; text-align: center; padding: 6px 8px; }
-        #mx-tiles { display: none !important; }   /* Appointments met, Repeat, Rework, PHT pass, Total jobs: not on phones (Dillon, Nov 19) */
+        #mx-tiles, #mx-itg-tiles { display: none !important; }   /* Appointments met, Repeat, Rework, PHT pass, Total jobs: not on phones (Dillon, Nov 19) */
         /* A tech with no jobs this month: dashes instead of last month's numbers (the desktop table explains them in Status) */
-        body:not(#_sc) #mx-tech-table tr.away td:not(.l) { font-size: 0; }
-        body:not(#_sc) #mx-tech-table tr.away td:not(.l)::after { content: '—'; font-size: 13px; font-weight: 400; color: var(--color-fg-muted); }
-        body:not(#_sc) #mx-tech-table .mx-awaynote, #mx-sc.scm-is-sup .scm-table .mx-awaynote { display: block; font-size: 11px; color: var(--color-fg-muted); }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) tr.away td:not(.l) { font-size: 0; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) tr.away td:not(.l)::after { content: '—'; font-size: 13px; font-weight: 400; color: var(--color-fg-muted); }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) .mx-awaynote, #mx-sc.scm-is-sup .scm-table .mx-awaynote { display: block; font-size: 11px; color: var(--color-fg-muted); }
         body:not(#_sc) #mx-sc.scm-is-sup .scm-table tr.away td:not(.l) { font-size: 0; }
         body:not(#_sc) #mx-sc.scm-is-sup .scm-table tr.away td:not(.l)::after { content: '—'; font-size: 13px; font-weight: 400; color: var(--color-fg-muted); }
-        body:not(#_sc) #mx-tech-table { width: 100%; min-width: 0; }
-        body:not(#_sc) #mx-tech-table td:not(.l), body:not(#_sc) #mx-tech-table th:not(.l) { width: 4.2rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-        body:not(#_sc) #mx-tech-table td.l.tech { width: auto; max-width: none; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) { width: 100%; min-width: 0; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td:not(.l), body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) th:not(.l) { width: 4.2rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td.l.tech { width: auto; max-width: none; }
         #mx-sc.scm-is-sup .modal-content.scm { width: 100%; max-width: 100vw; box-sizing: border-box; overflow-x: hidden; padding: 18px 12px 16px !important; grid-template-columns: minmax(0, 1fr); margin-left: 0; margin-right: 0; }
         #mx-sc.scm-is-sup #mx-sc-body { min-width: 0; }
         .scm-is-sup .scm-badges .scm-badge:not(:first-child), .scm-is-sup .scm-bar, .scm-is-sup .scm-two,
@@ -1567,44 +1562,44 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       }
       /* Phones (Dillon, Nov 19): no Status column in the Techs table; the three main metrics get even columns and nothing scrolls sideways. */
       @media (max-width: 44rem) {
-        body:not(#_sc) #mx-tech-table .mx-st { display: none !important; }
-        body:not(#_sc) #mx-tech-table { width: 100%; min-width: 0; table-layout: auto; }
-        body:not(#_sc) #mx-tech-table th, body:not(#_sc) #mx-tech-table td { padding-left: 4px; padding-right: 4px; }
-        body:not(#_sc) #mx-tech-table td:not(.l):not(.rk) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) .mx-st { display: none !important; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) { width: 100%; min-width: 0; table-layout: auto; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) th, body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td { padding-left: 4px; padding-right: 4px; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td:not(.l):not(.rk) { font-variant-numeric: tabular-nums; white-space: nowrap; }
       }
       /* Supervisor table on phones: rank, supervisor and tool usage, tNPS, FTR only (techs, jobs and the fail counts show on wider screens) */
       @media (max-width: 44rem) {
-        #mx-sup-table .lg-only { display: none; }
-        body:not(#_sc) #mx-sup-table { font-size: 14px; }
-        body:not(#_sc) #mx-sup-table td, body:not(#_sc) #mx-sup-table th > span { padding-left: 6px; padding-right: 6px; }
-        body:not(#_sc) #mx-sup-table th > span { white-space: normal; line-height: 1.2; }
-        body:not(#_sc) #mx-sup-table td.rk, body:not(#_sc) #mx-sup-table th.rk > span { padding-left: 2px; padding-right: 2px; width: 1.4em; text-align: center; }
-        body:not(#_sc) #mx-sup-table td.l.tech, body:not(#_sc) #mx-sup-table tr.team td.l { white-space: normal; line-height: 1.25; }
-        #mx-sup-table .sc-who { gap: 8px; }
-        #mx-sup-table .sc-who .sc-av { --av: 28px !important; flex: none; }
-        #mx-sup-table td .sub { display: none; }   /* survey counts under tNPS: desktop only */
-        body:not(#_sc) .mx-card:has(> .mx-tablebox > #mx-sup-table) { padding-left: 14px; padding-right: 14px; }
+        :is(#mx-sup-table, #mx-itg-sups) .lg-only { display: none; }
+        body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) { font-size: 14px; }
+        body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) td, body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) th > span { padding-left: 6px; padding-right: 6px; }
+        body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) th > span { white-space: normal; line-height: 1.2; }
+        body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) td.rk, body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) th.rk > span { padding-left: 2px; padding-right: 2px; width: 1.4em; text-align: center; }
+        body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) td.l.tech, body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) tr.team td.l { white-space: normal; line-height: 1.25; }
+        :is(#mx-sup-table, #mx-itg-sups) .sc-who { gap: 8px; }
+        :is(#mx-sup-table, #mx-itg-sups) .sc-who .sc-av { --av: 28px !important; flex: none; }
+        :is(#mx-sup-table, #mx-itg-sups) td .sub { display: none; }   /* survey counts under tNPS: desktop only */
+        body:not(#_sc) .mx-card:has(> .mx-tablebox > :is(#mx-sup-table, #mx-itg-sups)) { padding-left: 14px; padding-right: 14px; }
       }
       @media (max-width: 380px) {
-        body:not(#_sc) #mx-sup-table { font-size: 13px; }
-        body:not(#_sc) #mx-sup-table td, body:not(#_sc) #mx-sup-table th > span { padding-left: 4px; padding-right: 4px; }
-        #mx-sup-table .sc-who { gap: 6px; } #mx-sup-table .sc-who .sc-av { --av: 24px !important; }
-        body:not(#_sc) .mx-card:has(> .mx-tablebox > #mx-sup-table) { padding-left: 12px; padding-right: 12px; }
+        body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) { font-size: 13px; }
+        body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) td, body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) th > span { padding-left: 4px; padding-right: 4px; }
+        :is(#mx-sup-table, #mx-itg-sups) .sc-who { gap: 6px; } :is(#mx-sup-table, #mx-itg-sups) .sc-who .sc-av { --av: 24px !important; }
+        body:not(#_sc) .mx-card:has(> .mx-tablebox > :is(#mx-sup-table, #mx-itg-sups)) { padding-left: 12px; padding-right: 12px; }
       }
-      @media (max-width: 44rem) { body:not(#_sc) #mx-sup-table th.rk > span { font-size: 0; } body:not(#_sc) #mx-sup-table th.rk > span::after { content: '#'; font-size: 12px; } body:not(#_sc) #mx-sup-table th.rk > span { width: 16px; text-align: center; } }
+      @media (max-width: 44rem) { body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) th.rk > span { font-size: 0; } body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) th.rk > span::after { content: '#'; font-size: 12px; } body:not(#_sc) :is(#mx-sup-table, #mx-itg-sups) th.rk > span { width: 16px; text-align: center; } }
       /* Techs table on phones: names wrap in a narrow column so tool usage, tNPS and FTR fit next to the tech */
       @media (max-width: 44rem) {
-        body:not(#_sc) #mx-tech-table { font-size: 12.5px; }
-        body:not(#_sc) #mx-tech-table td, body:not(#_sc) #mx-tech-table th > button { padding-left: 3px; padding-right: 3px; }
-        body:not(#_sc) #mx-tech-table th > button { white-space: normal; line-height: 1.2; }
-        body:not(#_sc) #mx-tech-table td.rk { width: 1.4em; text-align: center; }
-        body:not(#_sc) #mx-tech-table td.l.tech { white-space: normal; width: 6.6rem; min-width: 6.6rem; max-width: 6.6rem; overflow-wrap: anywhere; line-height: 1.2; }
-        body:not(#_sc) #mx-tech-table th.rk > button { font-size: 0; } body:not(#_sc) #mx-tech-table th.rk > button::before { content: '#'; font-size: 12px; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) { font-size: 12.5px; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td, body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) th > button { padding-left: 3px; padding-right: 3px; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) th > button { white-space: normal; line-height: 1.2; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td.rk { width: 1.4em; text-align: center; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td.l.tech { white-space: normal; width: 6.6rem; min-width: 6.6rem; max-width: 6.6rem; overflow-wrap: anywhere; line-height: 1.2; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) th.rk > button { font-size: 0; } body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) th.rk > button::before { content: '#'; font-size: 12px; }
         body:not(#_sc) #mx-techs-card { padding-left: 12px; padding-right: 12px; }
-        body:not(#_sc) #mx-tech-table .mx-low { display: block; margin: 0; }
-        body:not(#_sc) #mx-tech-table td.l.tech { width: auto; min-width: 4.6rem; max-width: none; }
-        body:not(#_sc) #mx-tech-table td, body:not(#_sc) #mx-tech-table th > button { padding-left: 2px; padding-right: 2px; }
-        body:not(#_sc) #mx-tech-table td:not(.l):not(.rk), body:not(#_sc) #mx-tech-table th:not(.l):not(.rk) { width: 3.6rem; text-align: right; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) .mx-low { display: block; margin: 0; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td.l.tech { width: auto; min-width: 4.6rem; max-width: none; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td, body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) th > button { padding-left: 2px; padding-right: 2px; }
+        body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td:not(.l):not(.rk), body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) th:not(.l):not(.rk) { width: 3.6rem; text-align: right; }
       }
       /* phones: short month ticks under the slider, and tile tags wrap instead of running past the tile */
       @media (max-width: 44rem) { #mx-ticks .mx-fm { display: none; } .mx-tile .row { flex-wrap: wrap; justify-content: flex-start; column-gap: 8px; row-gap: 2px; } }
@@ -1838,8 +1833,8 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       [data-sc-tech], [data-sc-sup] { cursor: pointer; }
       body:not(#_sc) #mx-sc .close-button:focus { outline: none; }
       body:not(#_sc) #mx-sc .close-button:focus-visible { outline: 2px solid var(--cds-chart-axis); outline-offset: 2px; border-radius: 4px; }
-      body:not(#_sc) #mx-tech-table td[data-sc-tech]:hover { color: var(--sc-c1); }
-      #mx-sup-table tr[data-sc-sup]:hover .sc-who, .mx-u-name[data-sc-tech]:hover, .mx-u-meta [data-sc-sup]:hover,
+      body:not(#_sc) :is(#mx-tech-table, #mx-itg-techs) td[data-sc-tech]:hover { color: var(--sc-c1); }
+      :is(#mx-sup-table, #mx-itg-sups) tr[data-sc-sup]:hover .sc-who, .mx-u-name[data-sc-tech]:hover, .mx-u-meta [data-sc-sup]:hover,
       .mx-who [data-sc-tech]:hover .nm, .mx-who [data-sc-sup]:hover b, #mx-champ-name[data-sc-sup]:hover, .mx-place[data-sc-sup]:hover .mx-place-name { text-decoration: underline; }
       body:not(#_sc) #mx-sc .modal-content.scm { max-width: 1100px; width: 95%; padding: 24px 26px; display: grid; gap: 18px; }
       .scm-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-right: 36px; }
@@ -2089,29 +2084,33 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
               <button type="button" class="mx-chip" data-src="bp" aria-pressed="false">BP-Ontrac</button>
             </div>
             <div id="mx-itg" class="mx-itg" hidden>
-              <div class="mx-card">
-                <div class="mx-card-head mx-row">
-                  <div>
-                    <h3>Performance &amp; Metrics</h3>
-                    <p class="mx-note" id="mx-itg-meta"></p>
-                    <p class="mx-note">The report from the ITG Shift Calendar site, exactly as it shows it: their techs, their supervisors and their math (supervisor FTR there is fails out of all jobs).</p>
-                  </div>
-                  <label class="mx-itg-pick"><span class="mx-k">Report</span> <select id="mx-itg-date" class="mx-select" aria-label="Report date"></select></label>
-                </div>
-                <div class="mx-tiles" id="mx-itg-tiles"></div>
+              <div class="mx-hero" id="mx-itg-hero" aria-label="Tool usage, tNPS and FTR"></div>
+              <div class="mx-podium mx-collapsed"><div class="mx-podbar"><span class="mx-podbar-items" id="mx-itg-podbar"></span></div></div>
+              <div class="mx-card mx-itg-strip">
+                <p class="mx-note" id="mx-itg-meta"></p>
+                <label class="mx-itg-pick"><span class="mx-k">Report</span> <select id="mx-itg-date" class="mx-select" aria-label="Report date"></select></label>
               </div>
+              <div class="mx-tiles five" id="mx-itg-tiles"></div>
               <div class="mx-card">
-                <div class="mx-card-head"><h3>Supervisor leaderboard</h3><p class="mx-note">Same order as their site: 40% FTR, 35% tool usage, 25% tNPS. Select a supervisor to show only their techs.</p></div>
+                <div class="mx-card-head">
+                  <h3>By supervisor</h3>
+                  <p class="mx-note">Same order as the ITG website's supervisor leaderboard: a score of 40% FTR, 35% tool usage and 25% tNPS, with ties going to the higher FTR, then tool usage. Their numbers and their math (FTR is fails out of all jobs).</p>
+                </div>
                 <div class="mx-tablebox"><table class="mx-table" id="mx-itg-sups"></table></div>
               </div>
               <div class="mx-card">
                 <div class="mx-card-head mx-row">
-                  <div><h3>Technician performance</h3><p class="mx-note" id="mx-itg-count"></p></div>
+                  <div>
+                    <h3>Techs on this report</h3>
+                    <p class="mx-note">Red values are below target. A small "low" mark means fewer than 5 surveys, too few to judge. Select a tech to open their scorecard.</p>
+                    <p class="mx-note" id="mx-itg-count"></p>
+                  </div>
                   <input type="search" id="mx-itg-search" class="mx-search" placeholder="Find a tech" aria-label="Find a tech">
                 </div>
                 <div class="mx-chips" id="mx-itg-chips" role="group" aria-label="Supervisor filter"></div>
-                <div class="mx-tablebox mx-tall"><table class="mx-table" id="mx-itg-techs"></table></div>
+                <div class="mx-tablebox mx-tall"><table class="mx-table mx-tt" id="mx-itg-techs"></table></div>
               </div>
+            </div>
             </div>
 
             <!-- The three company targets, front and centre (Nov 11), with the scorecard's dark glass orbs. -->
@@ -2724,6 +2723,7 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
           return cv;
         };
       })();
+      window.__mmTicks = MXticks;
       function hero(cur, was, prev) {
         var host = $('mx-hero'); if (!host) return; host.replaceChildren();
         var big = window.innerWidth < 544 ? Math.max(74, Math.min(96, Math.floor((window.innerWidth - 60) / 3 - 14))) : window.innerWidth < 960 ? 110 : 136;
@@ -3936,7 +3936,7 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
     <!-- ITG website report view (Dec 15): data/itg/<Market>.json, written by the inbox from the rankings mirror script. -->
     <script>
     (function () {
-      var ctx = null, DATA = null, view = { date: null, sup: null, q: '', sort: 'jobs', dir: -1 };
+      var ctx = null, DATA = null, view = { date: null, sup: null, q: '', sort: 'rank', dir: 1, ssort: 'rank', sdir: 1 };
       var TARGET = { tu: 99.5, tnps: 95, ftr: 93 };
       var $ = function (id) { return document.getElementById(id); };
       var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -3945,8 +3945,7 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       var nice = function (iso) { return MON[+iso.slice(5, 7) - 1] + ' ' + (+iso.slice(8, 10)) + ', ' + iso.slice(0, 4); };
       var tc = function (s) { return String(s || '').toLowerCase().replace(/(^|[\s'-])\S/g, function (m) { return m.toUpperCase(); }); };
-      var bad = function (k, v, n) { return v != null && (k !== 'tnps' || (n || 0) >= 5) && v < TARGET[k] ? ' class="bad"' : ''; };
-      var av = function (n) { try { return window.__mmAV ? window.__mmAV(n, 26) : ''; } catch (e) { return ''; } };
+            var av = function (n, z) { try { return window.__mmAV ? window.__mmAV(n, z || 26) : ''; } catch (e) { return ''; } };
       var r1 = function (v) { return v == null || isNaN(v) ? 0 : Math.round(v * 10) / 10; };
       var score = function (x) { return r1(x.ftr) * 0.4 + r1(x.tu) * 0.35 + Math.max(0, r1(x.tnps)) * 0.25; };
       var supName, techName;
@@ -3956,48 +3955,97 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
         var T = rep.techs.map(function (a) { var o = {}; tc0.forEach(function (c, i) { o[c] = a[i]; }); o.sup = supName(o.sup); o.name = techName(o.id, o.name); return o; });
         var S = rep.sups.map(function (a) { var o = {}; sc0.forEach(function (c, i) { o[c] = a[i]; }); o.sup = supName(o.sup); return o; });
         S.sort(function (a, b) { return score(b) - score(a) || r1(b.ftr) - r1(a.ftr) || r1(b.tu) - r1(a.tu); });
+        S.forEach(function (x, i) { x.rank = i + 1; });
+        T.forEach(function (t) { t.score = score({ ftr: t.ftr, tu: t.tu, tnps: (t.surveys || 0) >= 5 ? t.tnps : null }); t.misses = miss(t); });
+        T.slice().sort(function (a, b) { return b.score - a.score || r1(b.ftr) - r1(a.ftr) || (b.jobs || 0) - (a.jobs || 0); }).forEach(function (t, i) { t.rank = i + 1; });
         return { T: T, S: S };
       }
-      function th(k, label, cls) {
-        var s = view.sort === k ? ' aria-sort="' + (view.dir > 0 ? 'ascending' : 'descending') + '"' : '';
-        return '<th' + (cls ? ' class="' + cls + '"' : '') + ' data-k="' + k + '"' + s + '><span role="button" tabindex="0">' + label + '</span></th>';
+      // same colors as the BP-Ontrac tables: green at target, amber within 0.5 (not tool usage), red below
+      function cls(k, v, n) {
+        if (v == null || (k === 'tnps' && (n || 0) < 5)) return '';
+        var vr = r1(v); return vr >= TARGET[k] ? 'good' : (k !== 'tu' && vr >= TARGET[k] - 0.5) ? 'warn' : 'miss';
+      }
+      function miss(t) { return ['tu', 'tnps', 'ftr'].filter(function (k) { return cls(k, t[k], k === 'tnps' ? t.surveys : 99) === 'miss'; }).length; }
+      function prevRep() {
+        var ks = Object.keys(DATA.reports).sort(), i = ks.indexOf(view.date);
+        return i > 0 ? DATA.reports[ks[i - 1]] : null;
+      }
+      function heroRow(a, p, pd) {
+        var host = $('mx-itg-hero'); host.replaceChildren();
+        [['tu', 'Tool usage'], ['tnps', 'tNPS'], ['ftr', 'FTR']].forEach(function (x) {
+          var k = x[0], v = a[k], T = TARGET[k], vr = v == null ? null : r1(v), c = v == null ? '' : vr >= T ? 'good' : T - vr <= (T >= 99 ? 0 : 0.5) ? 'near' : 'bad';
+          var card = document.createElement('div'); card.className = 'mx-hero-card ' + c;
+          var tg = '<span>Target ' + T + '%</span>';
+          if (p && p[k] != null && v != null) { var dv = v - p[k]; tg += '<span class="' + (Math.abs(dv) < 0.05 ? '' : dv >= 0 ? 'good' : 'bad') + '">' + (dv >= 0 ? '+' : '−') + Math.abs(dv).toFixed(1) + ' vs ' + esc(pd) + '</span>'; }
+          card.innerHTML = '<div class="mx-hero-txt"><span class="mx-hero-k"><i></i>' + x[1] + '</span><div class="mx-hero-row"><span class="mx-hero-v">' + pct(v) + '</span><div class="mx-hero-tags">' + tg + '</div></div></div>';
+          host.appendChild(card);
+          if (v != null && window.__mmTicks) card.appendChild(window.__mmTicks(v, T));
+        });
       }
       function draw() {
         var rep = DATA.reports[view.date]; if (!rep) return;
-        var R = rows(rep), a = rep.area || {};
+        var R = rows(rep), a = rep.area || {}, pr = prevRep(), pa = pr && pr.area, pd = pr ? nice(pr.date).replace(/, \d{4}$/, '') : '';
+        heroRow(a, pa, pd);
+        var LBL = ['Top supervisor', 'Runner-up', 'Third place'], ICO = ['🏆', '🥈', '🥉'];
+        $('mx-itg-podbar').innerHTML = R.S.slice(0, 3).map(function (x, i) {
+          return '<span class="mx-podbar-item" data-sc-sup="' + esc(x.sup) + '"><span aria-hidden="true">' + ICO[i] + '</span><span class="lbl">' + LBL[i] + '</span>' + av(x.sup, 22) + '<b>' + esc(x.sup) + '</b></span>';
+        }).join('');
         $('mx-itg-meta').textContent = 'Report: ' + nice(rep.date) + ' (' + R.T.length + ' technicians)' + (rep.file ? ' · ' + rep.file : '') + (rep.by ? ', uploaded by ' + rep.by : '');
-        var tile = function (k, v, sub, cls) { return '<div class="mx-tile"><span class="k">' + k + '</span><span class="v' + (cls || '') + '">' + v + '</span><span class="tag">' + sub + '</span></div>'; };
-        $('mx-itg-tiles').innerHTML = tile('Total jobs', int(a.jobs), 'Completed jobs') +
-          tile('Tool usage', pct(a.tu), 'Target ' + TARGET.tu + '%', a.tu < TARGET.tu ? ' bad' : ' good') +
-          tile('tNPS', pct(a.tnps), int(a.surveys) + ' surveys (' + int(a.prom) + ' prom / ' + int(a.det) + ' det)', a.tnps < TARGET.tnps ? ' bad' : ' good') +
-          tile('FTR', pct(a.ftr), int(a.fails) + ' fails out of ' + int(a.jobs) + ' jobs', a.ftr < TARGET.ftr ? ' bad' : ' good');
-        var med = ['🥇', '🥈', '🥉'];
-        $('mx-itg-sups').innerHTML = '<thead><tr><th class="l"><span>Pos</span></th><th class="l"><span>Supervisor</span></th><th><span>Techs</span></th><th><span>Total jobs</span></th><th><span>Tool usage</span></th><th><span>tNPS</span></th><th><span>FTR</span></th></tr></thead><tbody>' +
-          R.S.map(function (x, i) {
-            return '<tr data-sup="' + esc(x.sup) + '"' + (view.sup === x.sup ? ' class="sel"' : '') + '><td class="l">' + (i < 3 ? '<span class="med">' + med[i] + '</span>' : '#' + (i + 1)) + '</td>' +
-              '<td class="l"><span class="sc-who" data-sc-sup="' + esc(x.sup) + '" title="Open supervisor scorecard">' + av(x.sup) + esc(x.sup) + '</span></td><td>' + int(x.techs) + '</td><td>' + int(x.jobs) + '</td>' +
-              '<td' + bad('tu', x.tu) + '>' + pct(x.tu) + '</td><td' + bad('tnps', x.tnps, x.surveys) + '>' + pct(x.tnps) + '<span class="sub">' + int(x.surveys) + ' surveys</span></td><td' + bad('ftr', x.ftr) + '>' + pct(x.ftr) + '<span class="sub">' + int(x.fails) + ' fails</span></td></tr>';
-          }).join('') + '</tbody>';
+        var tile = function (k, v, was, lowGood) {
+          var tg = '';
+          if (was != null && v != null && pr) { var d = v - was; if (d) tg = '<span class="tag ' + ((d < 0) === !!lowGood ? 'good' : 'bad') + '">' + (d > 0 ? '+' : '−') + int(Math.abs(d)) + ' vs ' + esc(pd) + '</span>'; }
+          return '<div class="mx-tile"><span class="k">' + k + '</span><div class="row"><span class="v ">' + int(v) + '</span></div><div class="row">' + tg + '</div></div>';
+        };
+        pa = pa || {};
+        $('mx-itg-tiles').innerHTML = tile('Total jobs', a.jobs, pa.jobs) + tile('Technicians', a.techs != null ? a.techs : R.T.length, pa.techs) +
+          tile('tNPS surveys', a.surveys, pa.surveys) + tile('Detractors', a.det, pa.det, true) + tile('FTR fails', a.fails, pa.fails, true);
+        // By supervisor (same table as BP-Ontrac)
+        var sk = view.ssort, sd = view.sdir;
+        var S = R.S.slice().sort(function (x, y) { if (sk === 'sup') return sd * x.sup.localeCompare(y.sup); var va = x[sk], vb = y[sk]; return sd * ((va == null ? -1e9 : va) - (vb == null ? -1e9 : vb)) || x.rank - y.rank; });
+        var AS = function (k) { return sk === k ? ' aria-sort="' + (sd > 0 ? 'ascending' : 'descending') + '"' : ''; };
+        var H = function (k, l, c) { return '<th' + (c ? ' class="' + c + '"' : '') + AS(k) + '><span role="button" tabindex="0" data-k="' + k + '">' + l + '</span></th>'; };
+        var mk = (ctx.market === 'Dade' ? 'Miami' : ctx.market) + ' techs (all)';
+        $('mx-itg-sups').innerHTML = '<thead><tr>' + H('rank', 'Rank', 'rk') + H('sup', 'Supervisor', 'l') + H('techs', 'Techs', 'lg-only') + H('jobs', 'Jobs', 'lg-only') + H('tu', 'Tool usage') +
+          H('tnps', 'tNPS') + H('det', 'tNPS fails', 'lg-only') + H('ftr', 'FTR') + H('fails', 'FTR fails', 'lg-only') + '</tr></thead><tbody>' +
+          S.map(function (x) {
+            var L = x.rank === 1 ? ' class="lead"' : '';
+            return '<tr' + L + ' data-sc-sup="' + esc(x.sup) + '" title="' + (x.rank === 1 ? '1st on this report · ' : '') + 'Open supervisor scorecard"><td class="rk">' + x.rank + '</td><td class="l tech"><span class="sc-who">' + av(x.sup, 30) + esc(x.sup) + '</span></td>' +
+              '<td class="lg-only">' + int(x.techs) + '</td><td class="lg-only">' + int(x.jobs) + '</td><td class="' + cls('tu', x.tu) + '">' + pct(x.tu) + '</td>' +
+              '<td class="' + cls('tnps', x.tnps, x.surveys) + '">' + pct(x.tnps) + '<span class="sub">' + int(x.surveys) + '</span></td><td class="lg-only">' + int(x.det) + '</td>' +
+              '<td class="' + cls('ftr', x.ftr) + '">' + pct(x.ftr) + '</td><td class="lg-only">' + int(x.fails) + '</td></tr>';
+          }).join('') +
+          '<tr class="team"><td class="rk"></td><td class="l">' + esc(mk) + '</td><td class="lg-only">' + int(a.techs != null ? a.techs : R.T.length) + '</td><td class="lg-only">' + int(a.jobs) + '</td><td class="' + cls('tu', a.tu) + '">' + pct(a.tu) + '</td>' +
+          '<td class="' + cls('tnps', a.tnps, a.surveys) + '">' + pct(a.tnps) + '<span class="sub">' + int(a.surveys) + '</span></td><td class="lg-only">' + int(a.det) + '</td><td class="' + cls('ftr', a.ftr) + '">' + pct(a.ftr) + '</td><td class="lg-only">' + int(a.fails) + '</td></tr></tbody>';
+        // Techs (same table as BP-Ontrac)
         var cnt = {}; R.T.forEach(function (t) { cnt[t.sup] = (cnt[t.sup] || 0) + 1; });
         $('mx-itg-chips').innerHTML = '<button type="button" class="mx-chip" data-sup="" aria-pressed="' + !view.sup + '">All supervisors <b>' + R.T.length + '</b></button>' +
-          R.S.map(function (x) { return '<button type="button" class="mx-chip" data-sup="' + esc(x.sup) + '" aria-pressed="' + (view.sup === x.sup) + '">' + esc(x.sup) + ' <b>' + (cnt[x.sup] || 0) + '</b></button>'; }).join('');
+          R.S.map(function (x) { return x.sup; }).slice().sort().map(function (s) { return '<button type="button" class="mx-chip" data-sup="' + esc(s) + '" aria-pressed="' + (view.sup === s) + '">' + esc(s) + ' <b>' + (cnt[s] || 0) + '</b></button>'; }).join('');
         var q = view.q.toLowerCase();
         var T = R.T.filter(function (t) { return (!view.sup || t.sup === view.sup) && (!q || (t.id + ' ' + t.name + ' ' + t.sup).toLowerCase().indexOf(q) >= 0); });
-        var k = view.sort, d = view.dir;
-        T.sort(function (x, y) { var a = x[k], b = y[k]; if (typeof a === 'string' || typeof b === 'string') return d * String(a).localeCompare(String(b)); return d * ((a == null ? -1e9 : a) - (b == null ? -1e9 : b)) || y.jobs - x.jobs; });
-        var sum = function (f) { return T.reduce(function (s, t) { return s + (t[f] || 0); }, 0); };
+        if (view.sup) T.slice().sort(function (x, y) { return x.rank - y.rank; }).forEach(function (t, i) { t.srank = i + 1; });
+        var k = view.sort, d = view.dir, RK = function (t) { return view.sup ? t.srank : t.rank; };
+        T.sort(function (x, y) {
+          if (k === 'rank') return d * (RK(x) - RK(y));
+          if (k === 'id') return d * String(x.id).localeCompare(String(y.id));
+          var va = x[k], vb = y[k]; return d * ((va == null ? -1e9 : va) - (vb == null ? -1e9 : vb)) || RK(x) - RK(y);
+        });
+        $('mx-itg-count').textContent = T.length + ' technician' + (T.length === 1 ? '' : 's') + (view.sup ? ' · ' + view.sup : '') + '. Ranked by the same score as the leaderboard (40% FTR, 35% tool usage, 25% tNPS; tNPS counts with 5+ surveys). Click any column to sort by it instead.';
+        var TH = function (k2, l, c) { return '<th class="' + (c || '') + '" aria-sort="' + (view.sort === k2 ? (view.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-k="' + k2 + '">' + l + '</button></th>'; };
+        var pill = function (n) { return n ? '<span class="mx-pill ' + (n > 1 ? 'bad' : 'warn') + '">' + n + ' below target</span>' : '<span class="mx-pill ok">On target</span>'; };
+        var sum = function (f) { return T.reduce(function (s2, t) { return s2 + (t[f] || 0); }, 0); };
         var J = sum('jobs'), P = sum('prom'), D = sum('det'), N = sum('surveys'), F = sum('fails');
-        var TU = J ? T.reduce(function (s, t) { return s + (t.tu || 0) * (t.jobs || 0); }, 0) / J : null;
-        $('mx-itg-count').textContent = T.length + ' technician' + (T.length === 1 ? '' : 's') + (view.sup ? ' · ' + view.sup : '') + '. Red is below target (tNPS only with 5+ surveys).';
-        $('mx-itg-techs').innerHTML = '<thead><tr><th class="l"><span>#</span></th>' + th('id', 'Tech #', 'l') + th('name', 'Technician', 'l') + th('sup', 'Supervisor', 'l') + th('jobs', 'Total jobs') + th('tu', 'Tool usage') +
-          th('prom', 'Promoters') + th('det', 'Detractors') + th('surveys', 'Surveys') + th('tnps', 'tNPS') + th('fails', 'FTR fails') + th('ftr', 'FTR') + '</tr></thead><tbody>' +
-          T.map(function (t, i) {
-            return '<tr><td class="l">' + (i + 1) + '</td><td class="l" data-sc-tech="' + esc(t.id) + '" title="Open tech scorecard">' + esc(t.id) + '</td><td class="l" data-sc-tech="' + esc(t.id) + '">' + esc(t.name) + '</td>' +
-              '<td class="l" data-sc-sup="' + esc(t.sup) + '">' + esc(t.sup) + '</td><td>' + int(t.jobs) + '</td><td' + bad('tu', t.tu) + '>' + pct(t.tu) + '</td><td>' + int(t.prom) + '</td><td>' + int(t.det) + '</td><td>' + int(t.surveys) + '</td>' +
-              '<td' + bad('tnps', t.tnps, t.surveys) + '>' + pct(t.tnps) + '</td><td>' + int(t.fails) + '</td><td' + bad('ftr', t.ftr) + '>' + pct(t.ftr) + '</td></tr>';
+        var TU = J ? T.reduce(function (s2, t) { return s2 + (t.tu || 0) * (t.jobs || 0); }, 0) / J : null, TN = N ? 100 * (P - D) / N : null, FT = J ? 100 * (1 - F / J) : null;
+        $('mx-itg-techs').innerHTML = '<thead><tr>' + TH('rank', 'Rank', 'rk') + TH('id', 'Tech', 'l') + TH('score', 'Score', 'mx-sco') + TH('misses', 'Status', 'l mx-st') + TH('jobs', 'Jobs', 'hide-sm') +
+          TH('tu', 'Tool usage', 'grp') + TH('tnps', 'tNPS') + TH('det', 'tNPS fails', 'hide-sm') + TH('ftr', 'FTR') + TH('fails', 'FTR fails', 'hide-sm') + '</tr></thead><tbody>' +
+          T.map(function (t) {
+            var low = (t.surveys || 0) < 5 ? '<span class="mx-low" title="' + int(t.surveys) + ' surveys">low</span>' : '';
+            return '<tr tabindex="0"><td class="rk">' + RK(t) + '</td><td class="l tech" data-sc-tech="' + esc(t.id) + '" title="Open tech scorecard">' + esc(t.id) + '<span class="nm">' + esc(t.name) + (view.sup ? '' : ' · ' + esc(t.sup)) + '</span></td>' +
+              '<td class="mx-sco" title="Score: 40% FTR, 35% tool usage, 25% tNPS">' + t.score.toFixed(1) + '</td><td class="l mx-st">' + pill(t.misses) + '</td><td class="hide-sm">' + int(t.jobs) + '</td>' +
+              '<td class="grp ' + cls('tu', t.tu) + '">' + pct(t.tu) + '</td><td class="' + cls('tnps', t.tnps, t.surveys) + '">' + pct(t.tnps) + low + '</td><td class="hide-sm">' + int(t.det) + '</td>' +
+              '<td class="' + cls('ftr', t.ftr) + '">' + pct(t.ftr) + '</td><td class="hide-sm">' + int(t.fails) + '</td></tr>';
           }).join('') +
-          '<tr class="tot"><td class="l"></td><td class="l" colspan="3">Total (' + T.length + ' techs)</td><td>' + int(J) + '</td><td>' + pct(TU) + '</td><td>' + int(P) + '</td><td>' + int(D) + '</td><td>' + int(N) + '</td>' +
-          '<td>' + pct(N ? 100 * (P - D) / N : null) + '</td><td>' + int(F) + '</td><td>' + pct(J ? 100 * (1 - F / J) : null) + '</td></tr></tbody>';
+          '<tr class="team"><td class="rk"></td><td class="l">Total (' + T.length + ' techs)</td><td class="mx-sco"></td><td class="l mx-st"></td><td class="hide-sm">' + int(J) + '</td><td class="grp ' + cls('tu', TU) + '">' + pct(TU) + '</td>' +
+          '<td class="' + cls('tnps', TN, N) + '">' + pct(TN) + '</td><td class="hide-sm">' + int(D) + '</td><td class="' + cls('ftr', FT) + '">' + pct(FT) + '</td><td class="hide-sm">' + int(F) + '</td></tr></tbody>';
       }
       function setSrc(src) {
         try { localStorage.setItem('mx-src', src); } catch (e) {}
@@ -4005,6 +4053,16 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
         $('mx-itg').hidden = src !== 'itg';
         document.querySelectorAll('#mx-srcsw [data-src]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.src === src)); });
         var sub = $('mm-sub'); if (sub && ctx) sub.textContent = ctx.name + ' · ' + (src === 'itg' ? 'ITG website report' : 'BP-Ontrac Team Metrics');
+        head(src);
+      }
+      // the line under "Metrics" and the date at the right follow the source on screen
+      function head(src) {
+        [['mx-source', 'The ITG Shift Calendar site\'s Performance & Metrics report, with their techs, supervisors and math.'],
+         ['mx-stamp', DATA && DATA.reports[view.date] ? 'Report from ' + nice(view.date) + ' (ITG website).' : '']].forEach(function (x) {
+          var el = $(x[0]); if (!el) return;
+          if (src === 'itg') { if (el.dataset.bp == null) el.dataset.bp = el.textContent; el.textContent = x[1]; }
+          else if (el.dataset.bp != null) { el.textContent = el.dataset.bp; delete el.dataset.bp; }
+        });
       }
       function boot() {
         ctx = window.__mmCtx; if (!ctx || (ctx.market !== 'Dade' && ctx.market !== 'Broward')) return;
@@ -4024,13 +4082,17 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
           })
           .catch(function (e) { console.warn('ITG report not loaded', e); });
         $('mx-srcsw').addEventListener('click', function (e) { var b = e.target.closest('[data-src]'); if (b) setSrc(b.dataset.src); });
-        $('mx-itg-date').addEventListener('change', function () { view.date = this.value; draw(); });
+        $('mx-itg-date').addEventListener('change', function () { view.date = this.value; draw(); head('itg'); });
         $('mx-itg-search').addEventListener('input', function () { view.q = this.value.trim(); draw(); });
         $('mx-itg-chips').addEventListener('click', function (e) { var b = e.target.closest('[data-sup]'); if (b) { view.sup = b.dataset.sup || null; draw(); } });
-        $('mx-itg-sups').addEventListener('click', function (e) { if (e.target.closest('[data-sc-sup]')) return; var r = e.target.closest('tr[data-sup]'); if (r) { view.sup = view.sup === r.dataset.sup ? null : r.dataset.sup; draw(); } });
-        var sortBy = function (h) { var k = h.dataset.k; if (view.sort === k) view.dir = -view.dir; else { view.sort = k; view.dir = ['id', 'name', 'sup'].indexOf(k) >= 0 ? 1 : -1; } draw(); };
-        $('mx-itg-techs').addEventListener('click', function (e) { var h = e.target.closest('th[data-k]'); if (h) sortBy(h); });
-        $('mx-itg-techs').addEventListener('keydown', function (e) { var h = e.target.closest('th[data-k]'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sortBy(h); } });
+        var ssortBy = function (k) { if (view.ssort === k) view.sdir = -view.sdir; else { view.ssort = k; view.sdir = (k === 'rank' || k === 'sup') ? 1 : -1; } draw(); };
+        $('mx-itg-sups').addEventListener('click', function (e) { var h = e.target.closest('th span[data-k]'); if (h) { e.stopPropagation(); ssortBy(h.dataset.k); } }, true);
+        $('mx-itg-sups').addEventListener('keydown', function (e) { var h = e.target.closest('th span[data-k]'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ssortBy(h.dataset.k); } });
+        $('mx-itg-techs').addEventListener('click', function (e) {
+          var h = e.target.closest('th button[data-k]'); if (!h) return;
+          var k = h.dataset.k; if (view.sort === k) view.dir = -view.dir; else { view.sort = k; view.dir = (k === 'rank' || k === 'id' || k === 'misses') ? 1 : -1; } draw();
+        });
+        $('mx-itg-techs').addEventListener('keydown', function (e) { var r = e.target.closest('tbody tr'); if (r && e.key === 'Enter') { var c = r.querySelector('[data-sc-tech]'); if (c) c.click(); } });
       }
       if (window.__mmCtx) boot(); else document.addEventListener('mm-ready', boot, { once: true });
     })();
