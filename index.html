@@ -2039,7 +2039,7 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
       body:not(#_sc) .mm-markets a[aria-current="page"] { background: var(--color-fg); color: var(--color-bg); }
       body:not(#_sc) #metrics-section { margin-top: 0; }
     </style>
-    <link rel="stylesheet" href="market-polish.css?v=3">
+    <link rel="stylesheet" href="market-polish.css?v=4">
     <script defer src="https://itg-metrics.github.io/team-metrics/ribbon.js?v=2"></script>
 </head>
 <body id="mm">
@@ -3393,9 +3393,9 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
             '<p class="mx-place-eyebrow">' + label + '</p><p class="mx-place-name">' + esc(x.sup) + '</p></div></div>' +
             '<div class="mx-place-stats">' + cell('tu', 'Tool usage') + cell('tnps', 'tNPS') + cell('ftr', 'FTR') + '<span><span class="k">Jobs</span>' + num(x.jobs) + '</span></div></div>';
         }).join('');
-        var top3 = list.slice(0, 3), LBL = ['Top supervisor', 'Runner-up', 'Third place'], ICO = ['🏆', '🥈', '🥉'];
+        var top3 = list.slice(0, 3), LBL = ['Top supervisor', 'Runner-up', 'Third place'];
         $('mx-podbar-items').innerHTML = top3.map(function (x, i) {
-          return '<span class="mx-podbar-item"><span aria-hidden="true">' + ICO[i] + '</span><span class="lbl">' + LBL[i] + '</span>' + AV(x.sup, 22) + '<b>' + esc(x.sup) + '</b></span>';
+          return '<span class="mx-podbar-item"><i class="mx-rk n' + (i + 1) + '" aria-hidden="true">' + (i + 1) + '</i><span class="lbl">' + LBL[i] + '</span>' + AV(x.sup, 22) + '<b>' + esc(x.sup) + '</b></span>';
         }).join('');
         $('mx-champ-foot').innerHTML = '<span>' + esc('Ranked like the company website\'s leaderboard: a score of 40% FTR, 35% tool usage and 25% tNPS for each supervisor\'s working techs over the last 3 complete fiscal months (' + months + '). Ties go to the higher FTR, then tool usage. Only supervisors with data in all ' + win.length + ' fiscal months are ranked.') + '</span>' + (short.length ? ' <span>' + esc('Not ranked: ' + short.join(', ') + '.') + '</span>' : '');
       }
@@ -3983,11 +3983,11 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
         var rep = DATA.reports[view.date]; if (!rep) return;
         var R = rows(rep), a = rep.area || {}, pr = prevRep(), pa = pr && pr.area, pd = pr ? nice(pr.date).replace(/, \d{4}$/, '') : '';
         heroRow(a, pa, pd);
-        var LBL = ['Top supervisor', 'Runner-up', 'Third place'], ICO = ['🏆', '🥈', '🥉'];
+        var LBL = ['Top supervisor', 'Runner-up', 'Third place'];
         $('mx-itg-podbar').innerHTML = R.S.slice(0, 3).map(function (x, i) {
-          return '<span class="mx-podbar-item" data-sc-sup="' + esc(x.sup) + '"><span aria-hidden="true">' + ICO[i] + '</span><span class="lbl">' + LBL[i] + '</span>' + av(x.sup, 22) + '<b>' + esc(x.sup) + '</b></span>';
+          return '<span class="mx-podbar-item" data-sc-sup="' + esc(x.sup) + '"><i class="mx-rk n' + (i + 1) + '" aria-hidden="true">' + (i + 1) + '</i><span class="lbl">' + LBL[i] + '</span>' + av(x.sup, 22) + '<b>' + esc(x.sup) + '</b></span>';
         }).join('');
-        $('mx-itg-meta').textContent = 'Report: ' + nice(rep.date) + ' (' + R.T.length + ' technicians)' + (rep.file ? ' · ' + rep.file : '') + (rep.by ? ', uploaded by ' + rep.by : '');
+        $('mx-itg-meta').textContent = 'Report: ' + nice(rep.date) + ' (' + R.T.length + ' technicians)';
         var tile = function (k, v, was, lowGood) {
           var tg = '';
           if (was != null && v != null && pr) { var d = v - was; if (d) tg = '<span class="tag ' + ((d < 0) === !!lowGood ? 'good' : 'bad') + '">' + (d > 0 ? '+' : '−') + int(Math.abs(d)) + ' vs ' + esc(pd) + '</span>'; }

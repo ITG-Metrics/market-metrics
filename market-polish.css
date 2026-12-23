@@ -51,8 +51,10 @@ html.pol[data-theme=dark],html.pol.scdk{--color-bg:#0a1922;--color-panel:#0a1922
 .pol #mm#mm#mm :is(.mx-select,.mx-search){min-height:38px;padding:6px 12px;border-radius:8px;font-size:14px;background-color:var(--color-bg)}
 
 /* the three numbers that matter */
-.pol #mm#mm#mm .mx-hero{gap:14px;padding:clamp(14px,2.4vw,30px);border-radius:8px;background:linear-gradient(115deg,#d6f0ea 0%,#4cb6c0 42%,#2b62d6 100%)}
-.pol.scdk #mm#mm#mm .mx-hero{background:linear-gradient(115deg,#0f4a4c 0%,#125d78 45%,#1d3f94 100%)}
+.pol #mm#mm#mm .mx-hero{gap:14px;padding:clamp(14px,2.4vw,30px);border-radius:8px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#0c2230 0%,#0f2a47 52%,#193a80 100%)}
+.pol.scdk #mm#mm#mm .mx-hero{box-shadow:inset 0 0 0 1px rgba(134,168,255,.16)}
+/* the same flowing lines as the navy panels on the other sites, drawn still */
+.pol #mm#mm#mm .mx-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1240 300' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%235f8dff'/%3E%3Cstop offset='1' stop-color='%23ff9a5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-opacity='.42' vector-effect='non-scaling-stroke'%3E%3Cpath d='M0 150 C 260 40 520 270 800 120 S 1130 60 1240 110'/%3E%3Cpath d='M0 155 C 260 53 520 261 800 126 S 1130 69 1240 114'/%3E%3Cpath d='M0 160 C 260 66 520 252 800 132 S 1130 78 1240 118'/%3E%3Cpath d='M0 165 C 260 79 520 243 800 138 S 1130 87 1240 122'/%3E%3Cpath d='M0 170 C 260 92 520 234 800 144 S 1130 96 1240 126'/%3E%3Cpath d='M0 175 C 260 105 520 225 800 150 S 1130 105 1240 130'/%3E%3Cpath d='M0 180 C 260 118 520 216 800 156 S 1130 114 1240 134'/%3E%3Cpath d='M0 185 C 260 131 520 207 800 162 S 1130 123 1240 138'/%3E%3Cpath d='M0 190 C 260 144 520 198 800 168 S 1130 132 1240 142'/%3E%3Cpath d='M0 195 C 260 157 520 189 800 174 S 1130 141 1240 146'/%3E%3Cpath d='M0 200 C 260 170 520 180 800 180 S 1130 150 1240 150'/%3E%3Cpath d='M0 205 C 260 183 520 171 800 186 S 1130 159 1240 154'/%3E%3Cpath d='M0 210 C 260 196 520 162 800 192 S 1130 168 1240 158'/%3E%3Cpath d='M0 215 C 260 209 520 153 800 198 S 1130 177 1240 162'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
 .pol #mm#mm#mm .mx-hero-card{border:0;border-radius:8px;padding:20px 22px 14px;box-shadow:0 1px 2px rgba(8,30,60,.1),0 18px 34px -14px rgba(8,30,60,.42)}
 .pol #mm#mm#mm .mx-hero-card.near{--mx-hc:var(--color-warn)}
 .pol #mm#mm#mm .mx-hero-k{font-size:15px}.pol #mm#mm#mm .mx-hero-v{font-size:52px;font-weight:500;letter-spacing:-.055em}.pol #mm#mm#mm .mx-hero-tags{font-size:13px}
@@ -166,3 +168,7 @@ html.pol[data-theme=dark],html.pol.scdk{--color-bg:#0a1922;--color-panel:#0a1922
 .pol #mm .mm-logo{flex:none;width:38px;height:38px;background:url(logo/market-light.svg?v=1) center/contain no-repeat}
 .pol.scdk #mm .mm-logo{background-image:url(logo/market-dark.svg?v=1)}
 @media(max-width:44rem){.pol #mm .mm-logo{width:32px;height:32px}}
+
+/* top three: plain numbers instead of medal emojis */
+.pol #mm#mm#mm .mx-rk{align-self:center;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:12px;font-weight:600;line-height:1;background:color-mix(in srgb,var(--color-fg) 12%,transparent);color:var(--color-fg)}
+.pol #mm#mm#mm .mx-rk.n1{background:#d9611c;color:#fff}
