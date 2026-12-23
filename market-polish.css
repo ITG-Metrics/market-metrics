@@ -138,3 +138,7 @@ html.pol[data-theme=dark],html.pol.scdk{--color-bg:#0a1922;--color-panel:#0a1922
 @media(min-width:44.01rem) and (max-width:60rem){.pol #mm#mm#mm .mx-tiles.five,.pol #mm#mm#mm .mx-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}.pol #mm#mm#mm .mx-tile{padding:12px}}
 @media(max-width:24rem){.pol #mm#mm#mm .mx-podbar{padding:10px 12px;font-size:13px}.pol #mm#mm#mm .mx-podbar-item .lbl{font-size:13px}.pol #mm#mm#mm .mx-podbar-toggle span{display:none}}
 @media(min-width:44.01rem) and (max-width:78.99rem){.pol #mm#mm#mm .mx-table :is(th button,th span,td){padding-left:4px;padding-right:4px}.pol #mm#mm#mm .mx-table{font-size:13.5px}}
+/* logo (drawn by tools/mkicons.py in team-metrics) */
+.pol #mm .mm-logo{flex:none;width:38px;height:38px;background:url(logo/market-light.svg?v=1) center/contain no-repeat}
+.pol.scdk #mm .mm-logo{background-image:url(logo/market-dark.svg?v=1)}
+@media(max-width:44rem){.pol #mm .mm-logo{width:32px;height:32px}}
