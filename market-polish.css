@@ -172,3 +172,5 @@ html.pol[data-theme=dark],html.pol.scdk{--color-bg:#0a1922;--color-panel:#0a1922
 /* top three: plain numbers instead of medal emojis */
 .pol #mm#mm#mm .mx-rk{align-self:center;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:12px;font-weight:600;line-height:1;background:color-mix(in srgb,var(--color-fg) 12%,transparent);color:var(--color-fg)}
 .pol #mm#mm#mm .mx-rk.n1{background:#d9611c;color:#fff}
+/* the page title is orange (Dillon, Dec 26), same orange as Cable Academy */
+html.pol .mx-title{color:#b4500f!important}html.pol.scdk .mx-title{color:#ff9a5c!important}
