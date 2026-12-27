@@ -3982,7 +3982,11 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
         var S = rep.sups.map(function (a) { var o = {}; sc0.forEach(function (c, i) { o[c] = a[i]; }); o.sup = supName(o.sup); return o; });
         S.sort(function (a, b) { return score(b) - score(a) || r1(b.ftr) - r1(a.ftr) || r1(b.tu) - r1(a.tu); });
         S.forEach(function (x, i) { x.rank = i + 1; });
-        T.forEach(function (t) { t.score = score({ ftr: t.ftr, tu: t.tu, tnps: (t.surveys || 0) >= 5 ? t.tnps : null }); t.misses = miss(t); });
+        /* ITG's report doesn't rank techs (its list is sorted by jobs), so this order is ours (Dillon, Dec 27): the supervisor score, with tNPS
+           figured as if each tech had 5 more surveys at the market average. Team pages: mkItg, keep them the same. */
+        var ar = rep.area || {}, avg = ar.surveys ? 100 * ((ar.prom || 0) - (ar.det || 0)) / ar.surveys : TARGET.tnps;
+        var blend = function (t) { return (100 * ((t.prom || 0) - (t.det || 0)) + 5 * avg) / ((t.surveys || 0) + 5); };
+        T.forEach(function (t) { t.score = r1(t.ftr) * 0.4 + r1(t.tu) * 0.35 + Math.max(0, blend(t)) * 0.25; t.misses = miss(t); });
         T.slice().sort(function (a, b) { return b.score - a.score || r1(b.ftr) - r1(a.ftr) || (b.jobs || 0) - (a.jobs || 0); }).forEach(function (t, i) { t.rank = i + 1; });
         return { T: T, S: S };
       }
@@ -4056,7 +4060,7 @@ body:not(#_sc) ::-webkit-scrollbar-track { background: transparent; }
           if (k === 'id') return d * String(x.id).localeCompare(String(y.id));
           var va = x[k], vb = y[k]; return d * ((va == null ? -1e9 : va) - (vb == null ? -1e9 : vb)) || RK(x) - RK(y);
         });
-        $('mx-itg-count').textContent = T.length + ' technician' + (T.length === 1 ? '' : 's') + (view.sup ? ' · ' + view.sup : '') + '. Ranked by the same score as the leaderboard (40% FTR, 35% tool usage, 25% tNPS; tNPS counts with 5+ surveys). Click any column to sort by it instead.';
+        $('mx-itg-count').textContent = T.length + ' technician' + (T.length === 1 ? '' : 's') + (view.sup ? ' · ' + view.sup : '') + '. The numbers are ITG\'s. Their report doesn\'t rank techs, so the order is ours: 40% FTR, 35% tool usage and 25% tNPS, with tNPS figured as if each tech had 5 more surveys at the market average, so a few surveys can\'t decide the rank. Click any column to sort by it instead.';
         var TH = function (k2, l, c) { return '<th class="' + (c || '') + '" aria-sort="' + (view.sort === k2 ? (view.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-k="' + k2 + '">' + l + '</button></th>'; };
         var pill = function (n) { return n ? '<span class="mx-pill ' + (n > 1 ? 'bad' : 'warn') + '">' + n + ' below target</span>' : '<span class="mx-pill ok">On target</span>'; };
         var sum = function (f) { return T.reduce(function (s2, t) { return s2 + (t[f] || 0); }, 0); };
